@@ -99,7 +99,7 @@ export const SpringBootCodeHub: React.FC = () => {
                         onClick={() => setSelectedFilePath(file.path)}
                         className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-all font-mono ${
                           isSelected
-                            ? "bg-secondary/20 text-secondary font-bold border border-secondary/30"
+                            ? "bg-secondary-20 text-secondary font-semibold"
                             : "hover:bg-surface-hover"
                         }`}
                       >
@@ -120,12 +120,12 @@ export const SpringBootCodeHub: React.FC = () => {
         {/* Code Viewer */}
         <div className="lg:col-span-8 card flex flex-col overflow-hidden p-0">
           {/* File Header */}
-          <div className="bg-background px-5 py-3 border-b border-border flex items-center justify-between">
+          <div className="bg-background px-5 py-3 border-b border-border flex items-center justify-between text-xs">
             <span className="text-xs font-mono font-medium flex items-center gap-2">
               <FileCode className="w-4 h-4 text-secondary" />
               {selectedFilePath}
             </span>
-            <span className="text-[10px] bg-surface text-text-light px-2 py-0.5 rounded-lg border border-border">
+            <span className="text-[10px] bg-surface text-text-light px-2 py-0.5 rounded-lg">
               {selectedFilePath.endsWith(".java")
                 ? "Java Source"
                 : selectedFilePath.endsWith(".xml")

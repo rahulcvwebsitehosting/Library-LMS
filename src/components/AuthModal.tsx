@@ -78,8 +78,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className="bg-surface rounded-lg w-full max-w-md overflow-hidden shadow-2xl">
+    <div className="modal-overlay">
+      <div className="modal-content max-w-md">
         {/* Header */}
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
           <div className="flex space-x-3 text-sm font-bold">
@@ -104,7 +104,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {errorMsg && (
-            <div className="p-3 bg-danger/10 border border-danger/20 rounded-lg text-sm text-danger">
+            <div className="p-3 bg-danger-10 border border-danger-20 rounded-lg text-sm text-danger">
               {errorMsg}
             </div>
           )}
@@ -156,7 +156,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   onClick={() => setRole(Role.MEMBER)}
                   className={`py-2 px-3 rounded-lg text-sm font-medium border flex items-center justify-center gap-1.5 transition-all ${
                     role === Role.MEMBER
-                      ? "bg-primary/20 text-primary border-primary/50"
+                      ? "bg-primary-20 text-primary border-primary-50"
                       : "bg-surface text-text-light border-border"
                   }`}
                 >
@@ -167,7 +167,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   onClick={() => setRole(Role.ADMIN)}
                   className={`py-2 px-3 rounded-lg text-sm font-medium border flex items-center justify-center gap-1.5 transition-all ${
                     role === Role.ADMIN
-                      ? "bg-warning/20 text-warning border-warning/50"
+                      ? "bg-warning-20 text-warning border-warning-50"
                       : "bg-surface text-text-light border-border"
                   }`}
                 >
@@ -180,23 +180,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {/* Preset Buttons */}
           {!isRegister && (
             <div className="pt-2">
-              <span className="text-xs font-medium text-text-lighter uppercase tracking-wider block mb-2">
-                Quick Demo Credentials:
+              <span className="text-xs text-text-lighter block mb-2">
+                Demo credentials:
               </span>
               <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => fillPreset(Role.ADMIN)}
-                  className="flex-1 py-2 bg-surface hover:bg-surface-hover text-warning border border-border rounded-lg text-xs font-mono text-center transition-colors"
-                >
-                  Admin Credentials
+                <button type="button" onClick={() => fillPreset(Role.ADMIN)}
+                  className="flex-1 py-1.5 bg-surface hover:bg-surface-hover border border-border rounded-lg text-xs font-mono transition-colors">
+                  admin@library.com / admin123
                 </button>
-                <button
-                  type="button"
-                  onClick={() => fillPreset(Role.MEMBER)}
-                  className="flex-1 py-2 bg-surface hover:bg-surface-hover text-primary border border-border rounded-lg text-xs font-mono text-center transition-colors"
-                >
-                  Member Credentials
+                <button type="button" onClick={() => fillPreset(Role.MEMBER)}
+                  className="flex-1 py-1.5 bg-surface hover:bg-surface-hover border border-border rounded-lg text-xs font-mono transition-colors">
+                  john@library.com / user123
                 </button>
               </div>
             </div>

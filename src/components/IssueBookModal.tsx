@@ -78,8 +78,8 @@ export const IssueBookModal: React.FC<IssueBookModalProps> = ({
   const activeUsers = users.filter(u => u.isActive);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className="bg-surface rounded-lg w-full max-w-lg overflow-hidden shadow-2xl">
+    <div className="modal-overlay">
+      <div className="modal-content max-w-lg">
         {/* Header */}
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
           <h2 className="text-lg font-bold flex items-center gap-2">
@@ -93,7 +93,7 @@ export const IssueBookModal: React.FC<IssueBookModalProps> = ({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {errorMsg && (
-            <div className="p-3 bg-danger/10 border border-danger/20 rounded-lg text-sm text-danger">
+            <div className="p-3 bg-danger-10 border border-danger-20 rounded-lg text-sm text-danger">
               {errorMsg}
             </div>
           )}
@@ -150,8 +150,8 @@ export const IssueBookModal: React.FC<IssueBookModalProps> = ({
               </div>
 
               {/* Auto Period Summary */}
-              <div className="bg-background border border-border rounded-lg p-4 text-xs space-y-2">
-                <span className="text-text-light font-medium uppercase tracking-wider block">Transactional Terms</span>
+              <div className="bg-background rounded-lg p-4 text-xs space-y-2 border border-border">
+                <span className="text-text-light font-medium uppercase tracking-wider block text-[10px]">Loan Terms</span>
                 <div className="flex justify-between text-text-light">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-secondary" /> Issue Date:
@@ -179,9 +179,9 @@ export const IssueBookModal: React.FC<IssueBookModalProps> = ({
             <button
               type="submit"
               disabled={submitting || books.length === 0 || activeUsers.length === 0}
-              className="px-5 py-2 bg-warning hover:bg-warning-hover text-white rounded-lg text-sm font-bold disabled:opacity-50"
+              className="px-5 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-semibold disabled:opacity-50"
             >
-              {submitting ? "Processing Transaction..." : "Confirm & Issue Book"}
+              {submitting ? "Processing..." : "Issue Book"}
             </button>
           </div>
         </form>

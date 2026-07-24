@@ -119,13 +119,13 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({
             </p>
           </div>
 
-          {auth.user?.role === Role.ADMIN && (
+            {auth.user?.role === Role.ADMIN && (
             <button
               onClick={onOpenAddModal}
-              className="btn btn-secondary px-4 py-2 text-sm self-start md:self-auto"
+              className="btn btn-primary px-4 py-2 text-sm self-start md:self-auto"
             >
               <Plus className="w-4 h-4" />
-              Add New Book
+              Add Book
             </button>
           )}
         </div>
@@ -178,7 +178,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({
           </div>
 
           {/* Available Toggle */}
-          <div className="sm:col-span-2 flex items-center justify-center bg-background border border-border rounded-lg px-3 py-2">
+          <div className="sm:col-span-2 flex items-center justify-center bg-background border border-border rounded-lg px-3 py-2 text-xs">
             <label className="flex items-center gap-2 cursor-pointer text-xs font-medium select-none">
               <input
                 type="checkbox"
@@ -280,7 +280,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({
                         <button
                           onClick={() => handleBorrow(book.id)}
                           disabled={!isAvailable || borrowingId === book.id}
-                          className="flex-1 py-2 px-3 bg-primary/20 hover:bg-primary/30 text-primary font-medium text-xs rounded-lg border border-primary/30 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
+                          className="flex-1 py-2 px-3 bg-primary-20 hover:bg-primary-30 text-primary font-medium text-xs rounded-lg border border-primary-30 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
                         >
                           <BookMarked className="w-3.5 h-3.5" />
                           Issue Book
@@ -294,7 +294,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({
                         </button>
                         <button
                           onClick={() => handleDelete(book.id, book.title)}
-                          className="p-2 bg-danger/20 hover:bg-danger/30 text-danger rounded-lg transition-colors border border-danger/30"
+                          className="p-2 bg-danger-20 hover:bg-danger-30 text-danger rounded-lg transition-colors border border-danger-30"
                           title="Delete Book"
                         >
                           <Trash2 className="w-4 h-4" />

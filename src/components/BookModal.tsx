@@ -81,11 +81,11 @@ export const BookModal: React.FC<BookModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className="bg-surface rounded-lg w-full max-w-lg overflow-hidden shadow-2xl">
+    <div className="modal-overlay">
+      <div className="modal-content max-w-lg">
         {/* Header */}
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-          <h2 className="text-lg font-bold flex items-center gap-2">
+          <h2 className="text-lg font-semibold flex items-center gap-2">
             {bookToEdit ? (
               <>
                 <Edit3 className="w-5 h-5 text-primary" />
@@ -109,7 +109,7 @@ export const BookModal: React.FC<BookModalProps> = ({
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {errorMsg && (
-            <div className="p-3 bg-danger/10 border border-danger/20 rounded-lg text-sm text-danger">
+            <div className="p-3 bg-danger-10 border border-danger-20 rounded-lg text-sm text-danger">
               {errorMsg}
             </div>
           )}

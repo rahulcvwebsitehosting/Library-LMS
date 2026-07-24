@@ -107,9 +107,8 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
       <div className="card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Users className="w-6 h-6 text-warning" />
-              User Directory
+            <h1 className="text-2xl font-bold">
+              Users
             </h1>
             <p className="text-sm text-text-light mt-1">
               Registered administrators and library members.
@@ -190,7 +189,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
                         </button>
                         <button
                           onClick={() => handleToggleActive(user)}
-                          className={`p-1.5 rounded-lg transition-colors border ${user.isActive ? 'bg-danger/20 hover:bg-danger/30 text-danger border-danger/30' : 'bg-secondary/20 hover:bg-secondary/30 text-secondary border-secondary/30'}`}
+                          className={`p-1.5 rounded-lg transition-colors ${user.isActive ? 'bg-danger-20 hover:bg-danger-30 text-danger' : 'bg-secondary-20 hover:bg-secondary-30 text-secondary'}`}
                           title={user.isActive ? "Deactivate" : "Activate"}
                         >
                           {user.isActive ? <XCircle className="w-3.5 h-3.5" /> : <CheckCircle className="w-3.5 h-3.5" />}
@@ -207,8 +206,8 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
 
       {/* Edit User Modal */}
       {editingUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-          <div className="bg-surface rounded-lg w-full max-w-md overflow-hidden shadow-2xl">
+        <div className="modal-overlay">
+          <div className="modal-content">
             <div className="px-6 py-4 border-b border-border flex items-center justify-between">
               <h3 className="text-lg font-bold">Edit User #{editingUser.id}</h3>
               <button onClick={() => setEditingUser(null)} className="p-1 text-text-light hover:text-text">
@@ -217,7 +216,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
             </div>
             <div className="p-6 space-y-4">
               {errorMsg && (
-                <div className="p-3 bg-danger/10 border border-danger/20 rounded-lg text-sm text-danger">
+                <div className="p-3 bg-danger-10 border border-danger-20 rounded-lg text-sm text-danger">
                   {errorMsg}
                 </div>
               )}

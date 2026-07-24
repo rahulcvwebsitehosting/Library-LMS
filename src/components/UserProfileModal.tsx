@@ -80,8 +80,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className="bg-surface rounded-lg w-full max-w-md overflow-hidden shadow-2xl">
+    <div className="modal-overlay">
+      <div className="modal-content">
         {/* Header */}
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
           <h2 className="text-lg font-bold flex items-center gap-2">
@@ -99,18 +99,18 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {errorMsg && (
-            <div className="p-3 bg-danger/10 border border-danger/20 rounded-lg text-sm text-danger">
+            <div className="p-3 bg-danger-10 border border-danger-20 rounded-lg text-sm text-danger">
               {errorMsg}
             </div>
           )}
           {successMsg && (
-            <div className="p-3 bg-secondary/10 border border-secondary/20 rounded-lg text-sm text-secondary">
+            <div className="p-3 bg-secondary-10 border border-secondary-20 rounded-lg text-sm text-secondary">
               {successMsg}
             </div>
           )}
 
           {/* Profile Info */}
-          <div className="flex items-center gap-4 p-4 bg-background rounded-lg border border-border">
+          <div className="flex items-center gap-4 p-4 bg-background rounded-lg">
             <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-xl font-semibold">
               {auth.user.name.charAt(0).toUpperCase()}
             </div>

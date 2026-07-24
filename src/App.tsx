@@ -211,7 +211,7 @@ export default function App() {
         {/* Mobile Menu Button */}
         <button
           onClick={toggleSidebar}
-          className="fixed top-4 left-4 z-50 p-2 bg-surface hover:bg-surface-hover rounded-lg md:hidden"
+          className="fixed top-4 left-4 z-50 p-2 bg-surface hover:bg-surface-hover rounded-lg md:hidden shadow-sm"
         >
           {appState.sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -219,8 +219,8 @@ export default function App() {
         {/* Theme Toggle Button */}
         <button
           onClick={toggleTheme}
-          className="fixed top-4 right-4 z-50 p-2 bg-surface hover:bg-surface-hover rounded-lg"
-          title={appState.theme === 'light' ? "Switch to dark mode" : "Switch to light mode"}
+          className="fixed top-4 right-4 z-50 p-2 bg-surface hover:bg-surface-hover rounded-lg shadow-sm"
+          title={appState.theme === 'light' ? "Dark mode" : "Light mode"}
         >
           {appState.theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
         </button>

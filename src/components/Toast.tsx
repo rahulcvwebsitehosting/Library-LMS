@@ -35,15 +35,15 @@ export const Toast: React.FC<ToastProps> = ({ message, type }) => {
   const getBgColor = () => {
     switch (type) {
       case "success":
-        return "bg-secondary/10 border-secondary/20";
+        return "bg-secondary-10 border-secondary-20";
       case "error":
-        return "bg-danger/10 border-danger/20";
+        return "bg-danger-10 border-danger-20";
       case "warning":
-        return "bg-warning/10 border-warning/20";
+        return "bg-warning-10 border-warning-20";
       case "info":
-        return "bg-info/10 border-info/20";
+        return "bg-info-10";
       default:
-        return "bg-info/10 border-info/20";
+        return "bg-info-10";
     }
   };
 

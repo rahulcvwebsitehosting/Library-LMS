@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div>
             <span className="font-bold text-lg tracking-tight flex items-center gap-1.5">
               LibCore
-              <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary font-medium border border-primary/30">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-primary-10 text-primary font-medium">
                 Spring Boot 3
               </span>
             </span>
@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="flex items-center space-x-2">
               <button
                 onClick={onOpenProfile}
-                className="flex items-center space-x-2 px-3 py-1.5 bg-surface-hover rounded-lg text-sm font-medium hover:bg-surface-hover/80"
+                className="flex items-center space-x-2 px-3 py-1.5 bg-surface-hover rounded-lg text-sm font-medium"
                 title="Profile"
               >
                 <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">

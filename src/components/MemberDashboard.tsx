@@ -80,39 +80,39 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="card flex items-center gap-4">
-          <div className="p-3 bg-primary/20 text-primary rounded-lg border border-primary/30">
+          <div className="p-3 bg-primary-20 text-primary rounded-lg">
             <BookMarked className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs text-text-light font-medium uppercase">Active Loans</p>
+            <p className="text-xs text-text-light font-medium">Active Loans</p>
             <p className="text-2xl font-bold mt-0.5">{activeLoans.length}</p>
           </div>
         </div>
 
         <div className="card flex items-center gap-4">
-          <div className="p-3 bg-danger/20 text-danger rounded-lg border border-danger/30">
+          <div className="p-3 bg-danger-20 text-danger rounded-lg">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs text-text-light font-medium uppercase">Overdue</p>
+            <p className="text-xs text-text-light font-medium">Overdue</p>
             <p className="text-2xl font-bold mt-0.5">{overdueCount}</p>
           </div>
         </div>
 
         <div className="card flex items-center gap-4">
-          <div className="p-3 bg-secondary/20 text-secondary rounded-lg border border-secondary/30">
+          <div className="p-3 bg-secondary-20 text-secondary rounded-lg">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs text-text-light font-medium uppercase">Returned</p>
+            <p className="text-xs text-text-light font-medium">Returned</p>
             <p className="text-2xl font-bold mt-0.5">{returnedCount}</p>
           </div>
         </div>
       </div>
 
       {/* Overdue Warning */}
-      {overdueCount > 0 && (
-        <div className="card bg-warning/5 border-warning/20">
+        {overdueCount > 0 && (
+        <div className="card bg-warning-5 border-warning-20">
           <div className="flex items-center gap-3 text-warning text-sm">
             <AlertTriangle className="w-5 h-5 text-warning shrink-0" />
             <p>
@@ -133,7 +133,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
           <div className="py-8 text-center text-text-light text-sm">Loading...</div>
         ) : activeLoans.length === 0 ? (
           <div className="py-8 text-center text-text-light text-sm bg-background rounded-lg border border-border">
-            No active borrows. Browse the catalog to borrow books!
+            No active borrows
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -142,7 +142,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
               return (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-lg border flex flex-col justify-between gap-4 ${isOverdue ? "bg-danger/5 border-danger/20" : "bg-background border-border"}`}
+                  className={`p-4 rounded-lg border flex flex-col justify-between gap-4 ${isOverdue ? "bg-danger-5 border-danger-20" : "bg-background border-border"}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -153,7 +153,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
                     <h3 className="font-bold text-base">{item.bookTitle}</h3>
                     <p className="text-xs text-text-light mt-0.5">by {item.bookAuthor}</p>
 
-                    <div className="mt-3 grid grid-cols-2 gap-2 text-xs bg-surface p-2.5 rounded-lg border border-border">
+                    <div className="mt-3 grid grid-cols-2 gap-2 text-xs bg-surface p-2.5 rounded-lg">
                       <div>
                         <span className="text-text-lighter block text-[10px] uppercase">Issue</span>
                         <span className="font-mono">{item.issueDate}</span>

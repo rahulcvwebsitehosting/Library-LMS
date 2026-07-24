@@ -76,9 +76,8 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({
       <div className="card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Layers className="w-6 h-6 text-warning" />
-              Circulation Control
+            <h1 className="text-2xl font-bold">
+              Borrow Management
             </h1>
             <p className="text-sm text-text-light mt-1">
               Admin portal to issue books, process returns, and audit loans across all members.
@@ -95,10 +94,10 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({
             </button>
             <button
               onClick={onOpenIssueModal}
-              className="btn btn-warning text-sm"
+              className="btn btn-primary text-sm"
             >
               <Plus className="w-4 h-4" />
-              Issue Book to Member
+              Issue Book
             </button>
           </div>
         </div>
