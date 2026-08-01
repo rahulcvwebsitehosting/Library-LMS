@@ -15,7 +15,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ auth, onOpenAuthModal, onLogout, onOpenProfile, onToggleSidebar, onToggleTheme, theme }) => {
   return (
     <header className="header">
-      <div className="h-full flex items-center justify-between max-w-[1400px] mx-auto px-8 md:px-14 lg:px-20">
+      <div className="h-full flex items-center justify-between max-w-[1280px] mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
 
         <div className="flex items-center gap-4">
           <button onClick={onToggleSidebar}
