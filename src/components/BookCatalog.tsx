@@ -4,6 +4,21 @@ import { Book, Role, AuthState } from "../types";
 
 interface BookCatalogProps { auth: AuthState; onOpenAddModal: () => void; onOpenEditModal: (book: Book) => void; onIssueBookForMember: (bookId: number) => Promise<void>; onDeleteBook: (bookId: number) => Promise<void>; refreshTrigger: number; }
 
+const SAMPLE_BOOKS: Book[] = [
+  { id: 1, title: "Designing Data-Intensive Applications", author: "Martin Kleppmann", isbn: "978-1449373320", genre: "System Design", publicationYear: 2017, totalCopies: 5, availableCopies: 3 },
+  { id: 2, title: "Clean Architecture", author: "Robert C. Martin", isbn: "978-0134494166", genre: "Software Engineering", publicationYear: 2017, totalCopies: 4, availableCopies: 2 },
+  { id: 3, title: "The Pragmatic Programmer", author: "David Thomas", isbn: "978-0135957059", genre: "Programming", publicationYear: 2019, totalCopies: 6, availableCopies: 4 },
+  { id: 4, title: "Structure and Interpretation of Computer Programs", author: "Harold Abelson", isbn: "978-0262510875", genre: "Computer Science", publicationYear: 1996, totalCopies: 3, availableCopies: 1 },
+  { id: 5, title: "Domain-Driven Design", author: "Eric Evans", isbn: "978-0321125217", genre: "Software Engineering", publicationYear: 2003, totalCopies: 3, availableCopies: 0 },
+  { id: 6, title: "Computer Networks", author: "Andrew Tanenbaum", isbn: "978-0132126953", genre: "System Design", publicationYear: 2010, totalCopies: 4, availableCopies: 2 },
+  { id: 7, title: "Introduction to Algorithms", author: "Thomas Cormen", isbn: "978-0262033848", genre: "Computer Science", publicationYear: 2009, totalCopies: 5, availableCopies: 3 },
+  { id: 8, title: "Database System Concepts", author: "Abraham Silberschatz", isbn: "978-0078022159", genre: "Database Systems", publicationYear: 2010, totalCopies: 4, availableCopies: 2 },
+  { id: 9, title: "Cracking the Coding Interview", author: "Gayle McDowell", isbn: "978-0984782857", genre: "Programming", publicationYear: 2015, totalCopies: 6, availableCopies: 5 },
+  { id: 10, title: "The Mythical Man-Month", author: "Fred Brooks", isbn: "978-0201835953", genre: "Software Engineering", publicationYear: 1995, totalCopies: 3, availableCopies: 1 },
+  { id: 11, title: "Refactoring", author: "Martin Fowler", isbn: "978-0134757599", genre: "Software Engineering", publicationYear: 2018, totalCopies: 4, availableCopies: 3 },
+  { id: 12, title: "Code: The Hidden Language", author: "Charles Petzold", isbn: "978-0735611313", genre: "Computer Science", publicationYear: 2000, totalCopies: 3, availableCopies: 2 },
+];
+
 export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, onOpenEditModal, onIssueBookForMember, onDeleteBook, refreshTrigger }) => {
   const [books, setBooks] = useState<Book[]>([]);
   const [search, setSearch] = useState("");
@@ -22,10 +37,28 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
     try {
       const query = new URLSearchParams({ search, genre: selectedGenre, page: page.toString(), size: "9", sortBy });
       const res = await fetch(`/api/books?${query.toString()}`);
-      if (!res.ok) throw new Error("Failed to fetch books");
+      if (!res.ok) throw new Error("Backend unavailable");
       const data = await res.json();
       setBooks(data.content || []); setTotalPages(data.totalPages || 1); setTotalElements(data.totalElements || 0);
-    } catch (err: any) { setErrorMsg(err.message); }
+    } catch {
+      // No backend — filter sample books client-side
+      let filtered = SAMPLE_BOOKS;
+      if (search) {
+        const q = search.toLowerCase();
+        filtered = filtered.filter(b =>
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.isbn.includes(q)
+        );
+      }
+      if (selectedGenre !== "ALL") {
+        filtered = filtered.filter(b => b.genre === selectedGenre);
+      }
+      setBooks(filtered);
+      setTotalPages(1);
+      setTotalElements(filtered.length);
+      setErrorMsg(null);
+    }
     finally { setLoading(false); }
   }, [search, selectedGenre, sortBy, page, refreshTrigger]);
 

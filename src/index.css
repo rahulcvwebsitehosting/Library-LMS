@@ -370,6 +370,20 @@ input[type="checkbox"] {
   background: rgba(26, 26, 26, 0.92);
 }
 
+/* ===== App grid layout (bulletproof sidebar + content) ===== */
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .app-grid {
+    grid-template-columns: var(--sidebar-w) 1fr;
+  }
+}
+
 /* ===== Scrollbar ===== */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
