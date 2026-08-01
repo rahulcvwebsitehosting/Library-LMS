@@ -1,6 +1,6 @@
 {
   "name": "Library Management System",
-  "description": "Full Stack Library Management System with Java Spring Boot backend structure, JWT authentication, RBAC security, JPA entities, RESTful APIs, and a modern responsive dashboard UI.",
+  "description": "Full Stack Library Management System with React frontend, Express backend, JWT authentication, RBAC, CRUD APIs, and a modern responsive dashboard UI.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

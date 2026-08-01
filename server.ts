@@ -6,7 +6,7 @@ import bcrypt from "bcryptjs";
 import { createServer as createViteServer } from "vite";
 
 const JWT_SECRET = process.env.JWT_SECRET || "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970";
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const JWT_EXPIRATION = "1d";
 const BORROW_PERIOD_DAYS = 14;
 

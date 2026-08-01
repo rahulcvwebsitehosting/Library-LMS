@@ -1,74 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { CheckCircle2, AlertCircle, Info, AlertTriangle } from "lucide-react";
 
-interface ToastProps {
-  message: string;
-  type: "success" | "error" | "info" | "warning";
-}
+interface ToastProps { message: string; type: "success" | "error" | "info" | "warning"; }
 
 export const Toast: React.FC<ToastProps> = ({ message, type }) => {
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const getIcon = () => {
-    switch (type) {
-      case "success":
-        return <CheckCircle2 className="w-5 h-5 text-secondary" />;
-      case "error":
-        return <AlertCircle className="w-5 h-5 text-danger" />;
-      case "warning":
-        return <AlertTriangle className="w-5 h-5 text-warning" />;
-      case "info":
-        return <Info className="w-5 h-5 text-info" />;
-      default:
-        return <Info className="w-5 h-5 text-info" />;
-    }
+  const config = {
+    success: { icon: CheckCircle2, bg: "bg-emerald-50 dark:bg-emerald-950/40", border: "border-emerald-200 dark:border-emerald-800", text: "text-emerald-700 dark:text-emerald-300" },
+    error: { icon: AlertCircle, bg: "bg-red-50 dark:bg-red-950/40", border: "border-red-200 dark:border-red-800", text: "text-red-700 dark:text-red-300" },
+    warning: { icon: AlertTriangle, bg: "bg-amber-50 dark:bg-amber-950/40", border: "border-amber-200 dark:border-amber-800", text: "text-amber-700 dark:text-amber-300" },
+    info: { icon: Info, bg: "bg-blue-50 dark:bg-blue-950/40", border: "border-blue-200 dark:border-blue-800", text: "text-blue-700 dark:text-blue-300" },
   };
-
-  const getBgColor = () => {
-    switch (type) {
-      case "success":
-        return "bg-secondary-10 border-secondary-20";
-      case "error":
-        return "bg-danger-10 border-danger-20";
-      case "warning":
-        return "bg-warning-10 border-warning-20";
-      case "info":
-        return "bg-info-10";
-      default:
-        return "bg-info-10";
-    }
-  };
-
-  const getTextColor = () => {
-    switch (type) {
-      case "success":
-        return "text-secondary";
-      case "error":
-        return "text-danger";
-      case "warning":
-        return "text-warning";
-      case "info":
-        return "text-info";
-      default:
-        return "text-info";
-    }
-  };
-
-  if (!isVisible) return null;
+  const c = config[type];
+  const Icon = c.icon;
 
   return (
-    <div className={`fixed top-4 right-4 z-50 animate-slide-in`}>
-      <div className={`flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg border ${getBgColor()} ${getTextColor()}`}>
-        {getIcon()}
-        <span className="text-sm font-medium">{message}</span>
+    <div className="toast-container animate-slide-up">
+      <div className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border ${c.bg} ${c.border} ${c.text} backdrop-blur-sm`}>
+        <Icon className="w-5 h-5 shrink-0" />
+        <span className="text-sm font-semibold">{message}</span>
       </div>
     </div>
   );

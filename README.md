@@ -1,165 +1,146 @@
-# Library Management System
+# LibCore — Library Management System
 
-> **Java Full Stack Development Internship** — Wyntrix Innovation OPC Private Limited
-
-A full-stack web application for managing library records efficiently. Supports adding, viewing, updating, deleting, and searching books, along with user management and borrowing records.
+A modern full-stack web application for efficiently managing library records, book catalogs, user registrations, borrowing workflows, and loan tracking — all in one place.
 
 ---
 
-## ✨ Key Features
+## Features
 
-| Feature | Description |
-|---------|-------------|
-| **Add New Books** | Add books with title, author, ISBN, genre, publication year, and stock count |
-| **View Book Details** | Browse the catalog with detailed book cards showing availability |
-| **Update Book Info** | Edit book details via admin controls |
-| **Delete Books** | Remove books from the catalog (with safety checks for active loans) |
-| **Search Books** | Search by title, author, ISBN, or publication year; filter by genre; sort by title/author/year |
-| **User Management** | Register, login, profile editing, user deactivation/activation |
-| **Borrow Management** | Issue books (14-day period), return processing, overdue tracking |
-| **Database Integration** | In-memory store (Express) / H2 database (Spring Boot) |
-| **Responsive UI** | Works on desktop, tablet, and mobile with adaptive layout |
+- **Book Catalog** — Browse, search, filter, sort, and paginate the full book collection
+- **Add / Edit / Delete Books** — Admin controls to manage the catalog (title, author, ISBN, genre, year, stock)
+- **Issue & Return Books** — 14-day loan periods with automatic due date tracking
+- **Overdue Alerts** — Visual warnings when loans have passed their due date
+- **User Management** — Registration, login, profile editing, role-based access (Admin & Member)
+- **Borrow Audit Trail** — Full borrowing history per user with status tracking
+- **Dark Mode** — Light and dark theme with system preference persistence
+- **Responsive Design** — Works on desktop, tablet, and mobile
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
-### Frontend
-- **React 19** with TypeScript
-- **Vite** (build tool)
-- **Tailwind CSS 4** (utility-first styling)
-- **Lucide React** (icons)
-
-### Backend (Express — runs on Node.js)
-- **Express** + TypeScript
-- **JWT** authentication
-- **bcryptjs** password hashing
-
-### Backend (Java Spring Boot — reference implementation)
-- **Spring Boot 3** with JPA/Hibernate
-- **H2 Database** (embedded)
-- **Spring Security** with JWT
-- **Maven** build
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 19, TypeScript, Tailwind CSS 4 |
+| Build Tool | Vite |
+| Icons | Lucide React |
+| Backend | Express.js + TypeScript |
+| Auth | JWT (jsonwebtoken), bcryptjs |
+| Database | In-memory store (Express) / H2 database (Spring Boot) |
+| Java Backend (optional) | Spring Boot 3, JPA/Hibernate, Spring Security |
 
 ---
 
-## 🚀 Running Locally
+## Quick Start
 
 ### Prerequisites
-- Node.js 18+
+- **Node.js 18+**
 
-### Setup & Run
+### Install & Run
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start the app (Express backend + Vite dev server)
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Quick Demo Credentials
+### Demo Credentials
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | `admin@library.com` | `admin123` |
-| Member | `john@library.com` | `user123` |
+| Admin | admin@library.com | admin123 |
+| Member | john@library.com | user123 |
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-├── server.ts                 # Express backend (all API endpoints)
+├── server.ts              # Express backend (all API routes + auth)
 ├── src/
-│   ├── App.tsx               # Main React app with theme, auth, routing
-│   ├── index.css             # Design system (CSS variables + utility classes)
-│   ├── types.ts              # Shared TypeScript types
-│   ├── main.tsx              # React entry point
+│   ├── App.tsx            # Root component (routing, auth, theme)
+│   ├── index.css          # Design system (Tailwind + CSS variables)
+│   ├── types.ts           # Shared TypeScript types
+│   ├── main.tsx           # React entry point
 │   └── components/
-│       ├── AuthModal.tsx         # Login/Register with role selection
-│       ├── BookCatalog.tsx       # Book grid with search, filter, sort, pagination
-│       ├── BookModal.tsx         # Add/Edit book form
-│       ├── Header.tsx            # Top navigation bar
-│       ├── Sidebar.tsx           # Role-based navigation sidebar
-│       ├── MemberDashboard.tsx   # Member's loans, history, overdue alerts
-│       ├── AdminBorrowManagement.tsx  # Admin borrow/return management
-│       ├── UserManagement.tsx    # Admin user directory with edit/deactivate
-│       ├── IssueBookModal.tsx    # Issue book to member form
-│       ├── UserProfileModal.tsx  # Profile editing modal
-│       ├── Toast.tsx             # Toast notification system
-│       └── SpringBootCodeHub.tsx # In-browser Java source explorer
-├── src/main/java/...         # Spring Boot backend (Java)
-│   ├── entity/               # JPA entities (Book, User, BorrowRecord)
-│   ├── repository/           # Spring Data repositories
-│   ├── service/              # Business logic services
-│   ├── controller/           # REST controllers
-│   ├── dto/                  # Data transfer objects
-│   ├── security/             # JWT auth + Spring Security config
-│   └── exception/            # Global exception handling
-├── src/main/resources/
-│   ├── application.properties  # Spring Boot config
-│   └── data.sql                # Seed data
+│       ├── AuthModal.tsx           # Login / Register modal
+│       ├── BookCatalog.tsx         # Book grid + search/filter/sort
+│       ├── BookModal.tsx           # Add / Edit book form
+│       ├── Header.tsx              # Top navigation bar
+│       ├── Sidebar.tsx             # Role-based sidebar nav
+│       ├── MemberDashboard.tsx     # My Loans + loan history
+│       ├── AdminBorrowManagement.tsx  # Admin borrow/return audit
+│       ├── UserManagement.tsx      # Admin user directory
+│       ├── IssueBookModal.tsx      # Issue a book to a member
+│       ├── UserProfileModal.tsx    # Profile editing
+│       ├── Toast.tsx              # Toast notification system
+│       └── SpringBootCodeHub.tsx  # Java backend source explorer
 ├── index.html
 ├── vite.config.ts
-├── package.json
-└── pom.xml
+├── tsconfig.json
+└── package.json
 ```
 
 ---
 
-## 🌐 API Endpoints
+## API Endpoints
 
 ### Authentication
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Login (returns JWT) |
+| POST | `/api/auth/login` | Login, returns JWT |
 | GET | `/api/auth/me` | Get current user profile |
 
 ### Books
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/books` | List books (search, filter, paginate, sort) |
-| GET | `/api/books/:id` | Get single book |
-| POST | `/api/books` | Add new book (admin only) |
-| PUT | `/api/books/:id` | Update book (admin only) |
-| DELETE | `/api/books/:id` | Delete book (admin only) |
+| GET | `/api/books` | List books (search, filter, sort, paginate) |
+| GET | `/api/books/:id` | Get a single book |
+| POST | `/api/books` | Add a new book *(admin)* |
+| PUT | `/api/books/:id` | Update a book *(admin)* |
+| DELETE | `/api/books/:id` | Delete a book *(admin)* |
 
-### Borrow Records
+### Borrowing
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/borrow` | Issue a book to a user |
+| POST | `/api/borrow?userId=&bookId=` | Issue a book to a user |
 | PUT | `/api/borrow/return/:id` | Return a borrowed book |
 | GET | `/api/borrow/user/:userId` | Get user's borrowing history |
-| GET | `/api/borrow/all` | Get all borrow records (admin only) |
+| GET | `/api/borrow/all` | Get all borrow records *(admin)* |
 
 ### Users
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/users` | List all users (admin only) |
-| PUT | `/api/users/:id` | Update user profile or deactivate |
+| GET | `/api/users` | List all users *(admin)* |
+| PUT | `/api/users/:id` | Update user profile or status |
 
 ---
 
-## 🧪 Building for Production
+## Building for Production
 
 ```bash
 npm run build
-```
-
-Builds the frontend to `dist/` and bundles the Express server to `dist/server.cjs`.
-
-Run the production build:
-
-```bash
 npm start
 ```
 
+Builds the frontend to `dist/` and bundles the Express server.
+
 ---
 
-## 📄 License
+## Environment Variables
 
-This project was developed as part of the Java Full Stack Development Internship at **Wyntrix Innovation OPC Private Limited**.
+Copy `.env.example` to `.env` and configure:
+
+| Variable | Description |
+|----------|-------------|
+| `JWT_SECRET` | Secret key for JWT signing |
+| `PORT` | Server port (default: 3000) |
+| `NODE_ENV` | Environment mode |
+
+---
+
+## License
+
+Built with care. Free to use and modify for educational and personal projects.
