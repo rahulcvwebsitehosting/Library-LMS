@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { X, Save } from "lucide-react";
+import { X } from "lucide-react";
 import { Book } from "../types";
 
 interface BookModalProps { isOpen: boolean; onClose: () => void; bookToEdit?: Book | null; onSaveBook: (bookData: Partial<Book>) => Promise<void>; }
@@ -35,42 +35,71 @@ export const BookModal: React.FC<BookModalProps> = ({ isOpen, onClose, bookToEdi
     <div className="modal-backdrop">
       <div className="modal-panel max-w-lg animate-slide-up">
         <div className="modal-header">
-          <h2>{bookToEdit ? "Edit Book" : "Add New Book"}</h2>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-[var(--bg-tertiary)] text-[var(--text-secondary)] transition-colors"><X className="w-5 h-5" /></button>
+          <h2>{bookToEdit ? "Edit Book" : "Add Book"}</h2>
+          <button onClick={onClose} className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors duration-500">
+            <X className="w-4 h-4" strokeWidth={1.5} />
+          </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-body space-y-4">
-          {errorMsg && <div className="p-3 rounded-lg text-sm font-medium text-red-700 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800">{errorMsg}</div>}
+        <form onSubmit={handleSubmit} className="modal-body space-y-5">
+          {errorMsg && (
+            <div className="p-4 text-sm text-[var(--color-danger)] border border-[var(--color-danger)]/20" style={{ fontFamily: "var(--font-body)", background: "rgba(192,57,43,0.04)" }}>
+              {errorMsg}
+            </div>
+          )}
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Title</label>
-            <input type="text" required value={title} onChange={e => setTitle(e.target.value)} placeholder="Designing Data-Intensive Applications" className="input-field" />
+            <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              Title
+            </label>
+            <input type="text" required value={title} onChange={e => setTitle(e.target.value)} placeholder="Enter book title..." className="input-field" />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Author</label>
-              <input type="text" required value={author} onChange={e => setAuthor(e.target.value)} placeholder="Martin Kleppmann" className="input-field" /></div>
-            <div><label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">ISBN</label>
-              <input type="text" required disabled={!!bookToEdit} value={isbn} onChange={e => setIsbn(e.target.value)} placeholder="978-1449373320" className="input-field disabled:opacity-50" />
-              {bookToEdit && <p className="text-[11px] text-[var(--text-tertiary)] mt-1 font-medium">ISBN is locked after creation</p>}</div>
+          <div className="grid grid-cols-2 gap-5">
+            <div>
+              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+                Author
+              </label>
+              <input type="text" required value={author} onChange={e => setAuthor(e.target.value)} placeholder="Author name" className="input-field" />
+            </div>
+            <div>
+              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+                ISBN
+              </label>
+              <input type="text" required disabled={!!bookToEdit} value={isbn} onChange={e => setIsbn(e.target.value)} placeholder="978-1449373320" className="input-field" />
+              {bookToEdit && <p className="text-[10px] text-[var(--text-tertiary)] mt-1 tracking-[0.08em] uppercase" style={{ fontFamily: "var(--font-body)" }}>Locked after creation</p>}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Genre</label>
+          <div className="grid grid-cols-2 gap-5">
+            <div>
+              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+                Genre
+              </label>
               <select value={genre} onChange={e => setGenre(e.target.value)} className="select-field">
-                {genres.map(g => <option key={g} value={g}>{g}</option>)}</select></div>
-            <div><label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Publication Year</label>
-              <input type="number" min={1000} max={new Date().getFullYear()} value={publicationYear} onChange={e => setPublicationYear(e.target.value)}
-                placeholder="2022" className="input-field" /></div>
+                {genres.map(g => <option key={g} value={g}>{g}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+                Year
+              </label>
+              <input type="number" min={1000} max={new Date().getFullYear()} value={publicationYear} onChange={e => setPublicationYear(e.target.value)} placeholder="2024" className="input-field" />
+            </div>
           </div>
 
-          <div><label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Total Copies</label>
-            <input type="number" min={1} max={100} required value={totalCopies} onChange={e => setTotalCopies(parseInt(e.target.value, 10) || 1)} className="input-field" /></div>
+          <div>
+            <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              Copies
+            </label>
+            <input type="number" min={1} max={100} required value={totalCopies} onChange={e => setTotalCopies(parseInt(e.target.value, 10) || 1)} className="input-field" />
+          </div>
 
           <div className="modal-footer">
-            <button type="button" onClick={onClose} className="btn btn-ghost">Cancel</button>
+            <button type="button" onClick={onClose} className="btn btn-ghost"><span>Cancel</span></button>
             <button type="submit" disabled={submitting} className="btn btn-primary">
-              <Save className="w-4 h-4" />{submitting ? "Saving..." : bookToEdit ? "Update" : "Add Book"}</button>
+              <span>{submitting ? "Saving..." : bookToEdit ? "Update Book" : "Add Book"}</span>
+            </button>
           </div>
         </form>
       </div>

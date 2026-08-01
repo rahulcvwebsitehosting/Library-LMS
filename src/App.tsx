@@ -34,7 +34,7 @@ export default function App() {
 
   const showToast = useCallback((message: string, type: "success" | "error" | "info" | "warning" = "success") => {
     setToast({ message, type });
-    setTimeout(() => setToast(null), 3500);
+    setTimeout(() => setToast(null), 4000);
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -74,7 +74,7 @@ export default function App() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Failed to save book");
-    showToast(isEdit ? "Book updated successfully" : "Book added successfully"); setRefreshTrigger(prev => prev + 1);
+    showToast(isEdit ? "Book updated" : "Book added to collection"); setRefreshTrigger(prev => prev + 1);
     return data;
   }, [auth.token, showToast]);
 
@@ -82,7 +82,7 @@ export default function App() {
     if (!auth.token) throw new Error("Unauthorized");
     const res = await fetch(`/api/books/${bookId}`, { method: "DELETE", headers: { Authorization: `Bearer ${auth.token}` } });
     if (!res.ok) { const data = await res.json().catch(() => ({})); throw new Error(data.message || "Failed to delete book"); }
-    showToast("Book deleted", "warning"); setRefreshTrigger(prev => prev + 1);
+    showToast("Book removed from collection", "warning"); setRefreshTrigger(prev => prev + 1);
   }, [auth.token, showToast]);
 
   const handleIssueBook = useCallback(async (userId: number, bookId: number) => {
@@ -114,7 +114,7 @@ export default function App() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Failed to update profile");
     if (auth.user) { setAuth({ ...auth, user: { ...auth.user, ...data } }); localStorage.setItem("library_user_data", JSON.stringify({ ...auth.user, ...data })); }
-    showToast("Profile updated successfully"); return data;
+    showToast("Profile updated"); return data;
   }, [auth, showToast]);
 
   const toggleSidebar = useCallback(() => { setAppState(prev => ({ ...prev, sidebarOpen: !prev.sidebarOpen })); }, []);
@@ -122,14 +122,15 @@ export default function App() {
   return (
     <ThemeContext.Provider value={{ theme: appState.theme, toggleTheme }}>
       <div className="min-h-screen flex bg-[var(--bg)]">
+        <div className="noise-overlay" />
         <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={true} onClose={() => {}} variant="desktop" />
         {appState.sidebarOpen && <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={appState.sidebarOpen} onClose={toggleSidebar} variant="mobile" />}
 
         <div className="flex-1 flex flex-col min-w-0">
           <Header auth={auth} onOpenAuthModal={() => setIsAuthModalOpen(true)} onLogout={handleLogout} onOpenProfile={() => setIsProfileModalOpen(true)} onToggleSidebar={toggleSidebar} onToggleTheme={toggleTheme} theme={appState.theme} />
 
-          <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-auto bg-[var(--bg-secondary)]">
-            <div className="max-w-7xl mx-auto">
+          <main className="flex-1 p-6 md:p-10 lg:p-12 overflow-auto bg-[var(--bg)]">
+            <div className="mx-auto" style={{ maxWidth: "100%" }}>
               {activeTab === "catalog" && <BookCatalog auth={auth} onOpenAddModal={() => { setBookToEdit(null); setIsBookModalOpen(true); }} onOpenEditModal={(book) => { setBookToEdit(book); setIsBookModalOpen(true); }} onIssueBookForMember={handleIssueBookForCurrentMember} onDeleteBook={handleDeleteBook} refreshTrigger={refreshTrigger} />}
               {activeTab === "my-loans" && auth.user && <MemberDashboard auth={auth} onReturnBook={handleReturnBook} refreshTrigger={refreshTrigger} />}
               {activeTab === "admin-borrows" && auth.user?.role === Role.ADMIN && <AdminBorrowManagement auth={auth} onOpenIssueModal={() => setIsIssueModalOpen(true)} onReturnBook={handleReturnBook} refreshTrigger={refreshTrigger} />}
@@ -140,7 +141,7 @@ export default function App() {
         </div>
 
         {toast && <Toast message={toast.message} type={toast.type} />}
-        <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} onLoginSuccess={(newAuth) => { setAuth(newAuth); showToast(`Welcome, ${newAuth.user?.name}!`); }} />
+        <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} onLoginSuccess={(newAuth) => { setAuth(newAuth); showToast(`Welcome, ${newAuth.user?.name}`); }} />
         <BookModal isOpen={isBookModalOpen} onClose={() => { setIsBookModalOpen(false); setBookToEdit(null); }} bookToEdit={bookToEdit} onSaveBook={handleSaveBook} />
         <IssueBookModal isOpen={isIssueModalOpen} onClose={() => setIsIssueModalOpen(false)} auth={auth} onIssueBook={handleIssueBook} />
         <UserProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} auth={auth} onUpdateUser={handleUpdateUser} />

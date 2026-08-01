@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Users, Search, X, CheckCircle, Edit2, Edit3, XCircle, Shield, User as UserIcon, Calendar } from "lucide-react";
+import { Search, X, CheckCircle, Edit3, XCircle, Shield, User as UserIcon } from "lucide-react";
 import { User, Role, AuthState } from "../types";
 
 interface UserManagementProps { auth: AuthState; refreshTrigger: number; }
@@ -42,41 +42,63 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
   const filteredUsers = users.filter(u => u.name.toLowerCase().includes(search.toLowerCase()) || u.email.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-10 animate-fade-in">
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div><h1 className="page-title">Users</h1><p className="page-subtitle">Registered administrators and members</p></div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <h1 className="page-title">Users</h1>
+          <p className="page-subtitle">Registered administrators and members</p>
+        </div>
         <div className="relative w-full sm:w-72">
-          <Search className="input-icon" />
-          <input type="text" placeholder="Search users..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-9" />
+          <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
+          <input type="text" placeholder="Search users..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-7" style={{ borderBottom: "1px solid var(--border-strong)" }} />
         </div>
       </div>
 
-      <div className="card overflow-hidden p-0">
+      <div className="card overflow-hidden" style={{ padding: 0 }}>
         <div className="overflow-x-auto">
           <table className="data-table">
-            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th className="text-right">Actions</th></tr></thead>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th className="text-right">Actions</th></tr>
+            </thead>
             <tbody>
-              {loading ? <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-10">Loading...</td></tr>
-              : filteredUsers.length === 0 ? <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-10">No users found</td></tr>
-              : filteredUsers.map(user => (
+              {loading ? (
+                <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-12 text-sm" style={{ fontFamily: "var(--font-body)" }}>Loading...</td></tr>
+              ) : filteredUsers.length === 0 ? (
+                <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-12 text-sm" style={{ fontFamily: "var(--font-body)" }}>No users found</td></tr>
+              ) : filteredUsers.map(user => (
                 <tr key={user.id}>
-                  <td className="font-mono text-xs text-[var(--text-tertiary)]">#{user.id}</td>
-                  <td className="font-semibold text-sm">{user.name}</td>
-                  <td className="font-mono text-xs">{user.email}</td>
-                  <td><span className="badge" style={{background: user.role === Role.ADMIN ? "rgba(245,158,11,0.1)" : "rgba(99,102,241,0.08)", color: user.role === Role.ADMIN ? "var(--color-warning)" : "var(--color-primary)"}}>{user.role === Role.ADMIN ? <><Shield className="w-3 h-3" /> Admin</> : <><UserIcon className="w-3 h-3" /> Member</>}</span></td>
-                  <td><span className="badge" style={{background: user.isActive ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)", color: user.isActive ? "var(--color-secondary)" : "var(--color-danger)"}}>{user.isActive ? "Active" : "Deactivated"}</span></td>
-                  <td className="font-mono text-xs text-[var(--text-secondary)]">{user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "—"}</td>
+                  <td className="text-xs text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>#{user.id}</td>
+                  <td className="text-sm font-medium" style={{ fontFamily: "var(--font-body)" }}>{user.name}</td>
+                  <td className="text-xs tracking-wider text-[var(--text-secondary)]" style={{ fontFamily: "var(--font-body)" }}>{user.email}</td>
+                  <td>
+                    <span className="badge" style={{
+                      background: user.role === Role.ADMIN ? "rgba(212,175,55,0.08)" : "rgba(26,26,26,0.06)",
+                      color: user.role === Role.ADMIN ? "var(--color-warning)" : "var(--text-secondary)"
+                    }}>
+                      {user.role === Role.ADMIN ? <><Shield className="w-2.5 h-2.5" strokeWidth={1.5} /> Admin</> : <><UserIcon className="w-2.5 h-2.5" strokeWidth={1.5} /> Member</>}
+                    </span>
+                  </td>
+                  <td>
+                    <span className="badge" style={{
+                      background: user.isActive ? "rgba(45,106,79,0.08)" : "rgba(192,57,43,0.08)",
+                      color: user.isActive ? "var(--color-success)" : "var(--color-danger)"
+                    }}>
+                      {user.isActive ? "Active" : "Deactivated"}
+                    </span>
+                  </td>
+                  <td className="text-xs text-[var(--text-secondary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>
+                    {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "—"}
+                  </td>
                   <td className="text-right">
                     <div className="flex items-center justify-end gap-1.5">
-                      <button onClick={() => handleEditUser(user)} className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--bg-tertiary)] text-[var(--text-secondary)] transition-colors" title="Edit user">
-                        <Edit3 className="w-3.5 h-3.5" />
+                      <button onClick={() => handleEditUser(user)} className="p-2 border border-[var(--border)] text-[var(--text-tertiary)] hover:text-[var(--text)] hover:border-[var(--text-secondary)] transition-all duration-500" title="Edit user">
+                        <Edit3 className="w-3 h-3" strokeWidth={1.5} />
                       </button>
                       <button onClick={() => handleToggleActive(user)}
-                        className={`p-2 rounded-lg transition-colors ${user.isActive ? "hover:bg-red-50 dark:hover:bg-red-950/30 text-[var(--text-secondary)] hover:text-red-500" : "hover:bg-emerald-50 dark:hover:bg-emerald-950/30 text-[var(--text-secondary)] hover:text-emerald-500"}`}
-                        style={{border: "1px solid var(--border)"}}
+                        className={`p-2 border transition-all duration-500 ${user.isActive ? "border-[var(--border)] text-[var(--text-tertiary)] hover:text-[var(--color-danger)] hover:border-[var(--color-danger)]" : "border-[var(--border)] text-[var(--text-tertiary)] hover:text-[var(--color-success)] hover:border-[var(--color-success)]"}`}
                         title={user.isActive ? "Deactivate" : "Activate"}>
-                        {user.isActive ? <XCircle className="w-3.5 h-3.5" /> : <CheckCircle className="w-3.5 h-3.5" />}
+                        {user.isActive ? <XCircle className="w-3 h-3" strokeWidth={1.5} /> : <CheckCircle className="w-3 h-3" strokeWidth={1.5} />}
                       </button>
                     </div>
                   </td>
@@ -92,28 +114,32 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
           <div className="modal-panel animate-slide-up">
             <div className="modal-header">
               <h2>Edit User #{editingUser.id}</h2>
-              <button onClick={() => setEditingUser(null)} className="p-1.5 rounded-lg hover:bg-[var(--bg-tertiary)] text-[var(--text-secondary)] transition-colors"><X className="w-5 h-5" /></button>
+              <button onClick={() => setEditingUser(null)} className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors duration-500">
+                <X className="w-4 h-4" strokeWidth={1.5} />
+              </button>
             </div>
-            <div className="modal-body space-y-4">
-              {errorMsg && <div className="p-3 rounded-lg text-sm font-medium text-red-700 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800">{errorMsg}</div>}
+            <div className="modal-body space-y-5">
+              {errorMsg && (
+                <div className="p-4 text-sm text-[var(--color-danger)] border border-[var(--color-danger)]/20" style={{ fontFamily: "var(--font-body)", background: "rgba(192,57,43,0.04)" }}>{errorMsg}</div>
+              )}
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Name</label>
+                <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Name</label>
                 <input type="text" value={editName} onChange={e => setEditName(e.target.value)} className="input-field" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Email</label>
+                <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Email</label>
                 <input type="email" value={editEmail} onChange={e => setEditEmail(e.target.value)} className="input-field" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--text-secondary)] uppercase tracking-wider">Role</label>
+                <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Role</label>
                 <select value={editRole} onChange={e => setEditRole(e.target.value as Role)} className="select-field">
                   <option value={Role.MEMBER}>MEMBER</option>
                   <option value={Role.ADMIN}>ADMIN</option>
                 </select>
               </div>
               <div className="modal-footer">
-                <button onClick={() => setEditingUser(null)} className="btn btn-ghost">Cancel</button>
-                <button onClick={handleSaveUser} disabled={savingUser} className="btn btn-primary">{savingUser ? "Saving..." : "Save Changes"}</button>
+                <button onClick={() => setEditingUser(null)} className="btn btn-ghost"><span>Cancel</span></button>
+                <button onClick={handleSaveUser} disabled={savingUser} className="btn btn-primary"><span>{savingUser ? "Saving..." : "Save Changes"}</span></button>
               </div>
             </div>
           </div>

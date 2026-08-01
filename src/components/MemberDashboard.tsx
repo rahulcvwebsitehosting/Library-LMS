@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { BookMarked, Calendar, AlertTriangle, CheckCircle2, Clock, RefreshCw } from "lucide-react";
+import { BookMarked, AlertTriangle, CheckCircle2, Clock, RefreshCw } from "lucide-react";
 import { BorrowRecordResponse, BorrowStatus, AuthState } from "../types";
 
 interface MemberDashboardProps { auth: AuthState; onReturnBook: (recordId: number) => Promise<void>; refreshTrigger: number; }
@@ -25,64 +25,105 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
   const returnedCount = history.filter(r => r.status === BorrowStatus.RETURNED).length;
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-10 animate-fade-in">
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div><h1 className="page-title">My Loans</h1><p className="page-subtitle">Track your borrowed books and return them</p></div>
-        <button onClick={fetchHistory} className="btn btn-ghost text-xs"><RefreshCw className="w-3.5 h-3.5" />Refresh</button>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <h1 className="page-title">My Loans</h1>
+          <p className="page-subtitle">Track borrowed books and returns</p>
+        </div>
+        <button onClick={fetchHistory} className="btn btn-ghost">
+          <span className="flex items-center gap-2">
+            <RefreshCw className="w-3 h-3" strokeWidth={1.5} />
+            Refresh
+          </span>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { label: "Active", value: activeLoans.length, icon: BookMarked, bg: "rgba(99,102,241,0.08)", color: "var(--color-primary)" },
-          { label: "Overdue", value: overdueCount, icon: AlertTriangle, bg: "rgba(239,68,68,0.08)", color: "var(--color-danger)" },
-          { label: "Returned", value: returnedCount, icon: CheckCircle2, bg: "rgba(16,185,129,0.08)", color: "var(--color-secondary)" }
+          { label: "Active", value: activeLoans.length, icon: BookMarked, color: "var(--text)" },
+          { label: "Overdue", value: overdueCount, icon: AlertTriangle, color: "var(--color-danger)" },
+          { label: "Returned", value: returnedCount, icon: CheckCircle2, color: "var(--color-success)" }
         ].map(item => (
           <div key={item.label} className="stat-card">
-            <div className="stat-icon" style={{background: item.bg}}>
-              <item.icon className="w-5 h-5" style={{color: item.color}} />
+            <div className="stat-icon">
+              <item.icon className="w-5 h-5" strokeWidth={1.5} style={{ color: item.color }} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">{item.label}</p>
-              <p className="text-2xl font-extrabold text-[var(--text)]">{item.value}</p>
+              <p className="text-[10px] font-medium text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+                {item.label}
+              </p>
+              <p className="text-2xl font-light mt-0.5 tracking-tight" style={{ fontFamily: "var(--font-heading)", color: "var(--text)" }}>
+                {item.value}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
       {overdueCount > 0 && (
-        <div className="card border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20">
-          <div className="flex items-center gap-3 text-amber-700 dark:text-amber-400 text-sm font-medium">
-            <AlertTriangle className="w-5 h-5 shrink-0" />
-            <span>You have <strong>{overdueCount} overdue</strong> book(s). Please return them promptly.</span>
+        <div className="border border-[var(--color-danger)]/30 p-5" style={{ background: "rgba(192,57,43,0.03)" }}>
+          <div className="flex items-center gap-3 text-sm text-[var(--color-danger)]" style={{ fontFamily: "var(--font-body)" }}>
+            <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+            <span className="tracking-[0.02em]">You have <strong>{overdueCount} overdue</strong> book(s). Please return them.</span>
           </div>
         </div>
       )}
 
       <div className="card">
-        <h2 className="font-bold text-[var(--text)] mb-4 flex items-center gap-2 text-lg"><Clock className="w-5 h-5 text-indigo-500" />Currently Borrowed</h2>
-        {loading ? <p className="text-sm text-[var(--text-secondary)] text-center py-10">Loading...</p>
-        : activeLoans.length === 0 ? <p className="text-sm text-[var(--text-secondary)] text-center py-10 bg-[var(--bg-secondary)] rounded-xl">No active borrows</p>
-        : (
+        <h2 className="text-xl font-normal tracking-tight mb-6 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+          <Clock className="w-5 h-5" strokeWidth={1.5} style={{ color: "var(--accent)" }} />
+          Currently Borrowed
+        </h2>
+        {loading ? (
+          <p className="text-sm text-[var(--text-secondary)] text-center py-12" style={{ fontFamily: "var(--font-body)" }}>Loading...</p>
+        ) : activeLoans.length === 0 ? (
+          <p className="text-sm text-[var(--text-secondary)] text-center py-12 tracking-[0.04em]" style={{ fontFamily: "var(--font-body)", background: "var(--bg-secondary)" }}>
+            No active borrows
+          </p>
+        ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {activeLoans.map(item => {
               const isOverdue = item.status === BorrowStatus.OVERDUE;
               return (
-                <div key={item.id} className="rounded-xl border border-[var(--border)] p-4 flex flex-col gap-3 transition-shadow hover:shadow-md"
-                  style={{background: isOverdue ? "rgba(239,68,68,0.03)" : "var(--bg-secondary)"}}>
+                <div key={item.id} className="p-5 border border-[var(--border)] transition-all duration-700 hover:border-[var(--border-strong)]"
+                  style={{ background: isOverdue ? "rgba(192,57,43,0.02)" : "var(--bg-secondary)" }}>
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="badge" style={{background: isOverdue ? "rgba(239,68,68,0.1)" : "rgba(99,102,241,0.08)", color: isOverdue ? "var(--color-danger)" : "var(--color-primary)"}}>{item.status}</span>
-                      <span className="text-[11px] font-mono text-[var(--text-tertiary)] tracking-tight">ISBN: {item.bookIsbn}</span>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="badge" style={{
+                        background: isOverdue ? "rgba(192,57,43,0.08)" : "rgba(212,175,55,0.06)",
+                        color: isOverdue ? "var(--color-danger)" : "var(--color-warning)"
+                      }}>
+                        {item.status}
+                      </span>
+                      <span className="text-[10px] text-[var(--text-tertiary)] tracking-[0.08em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
+                        {item.bookIsbn}
+                      </span>
                     </div>
-                    <h3 className="font-bold text-sm">{item.bookTitle}</h3>
-                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">by {item.bookAuthor}</p>
-                    <div className="mt-3 grid grid-cols-2 gap-3 text-xs bg-[var(--bg)] p-3 rounded-xl border border-[var(--border)]">
-                      <div><span className="text-[var(--text-tertiary)] block text-[10px] uppercase font-semibold tracking-wide mb-0.5">Issue</span><span className="font-mono font-medium">{item.issueDate}</span></div>
-                      <div><span className="text-[var(--text-tertiary)] block text-[10px] uppercase font-semibold tracking-wide mb-0.5">Due</span><span className={`font-mono font-bold ${isOverdue ? "text-danger" : "text-amber-500"}`}>{item.dueDate}</span></div>
+                    <h3 className="text-base font-normal leading-snug tracking-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                      {item.bookTitle}
+                    </h3>
+                    <p className="text-xs text-[var(--text-secondary)] mt-1 tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
+                      {item.bookAuthor}
+                    </p>
+                    <div className="mt-4 pt-4 border-t border-[var(--border)] grid grid-cols-2 gap-4 text-xs">
+                      <div>
+                        <span className="text-[10px] text-[var(--text-tertiary)] block uppercase tracking-[0.2em] mb-1" style={{ fontFamily: "var(--font-body)" }}>Issue</span>
+                        <span className="tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{item.issueDate}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[var(--text-tertiary)] block uppercase tracking-[0.2em] mb-1" style={{ fontFamily: "var(--font-body)" }}>Due</span>
+                        <span className={`font-medium tracking-[0.04em] ${isOverdue ? "text-[var(--color-danger)]" : "text-[var(--color-warning)]"}`} style={{ fontFamily: "var(--font-body)" }}>
+                          {item.dueDate}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                  <button onClick={() => handleReturn(item.id)} disabled={returningId === item.id} className="btn btn-secondary w-full text-xs">{returningId === item.id ? "Processing..." : "Return Book"}</button>
+                  <button onClick={() => handleReturn(item.id)} disabled={returningId === item.id}
+                    className="btn btn-primary w-full mt-4">
+                    <span className="text-xs">{returningId === item.id ? "Processing..." : "Return Book"}</span>
+                  </button>
                 </div>
               );
             })}
@@ -90,18 +131,36 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
         )}
       </div>
 
-      <div className="card overflow-hidden">
-        <h2 className="font-bold text-[var(--text)] mb-4 flex items-center gap-2 text-lg"><Calendar className="w-5 h-5 text-indigo-500" />Loan History</h2>
+      <div className="card overflow-hidden" style={{ padding: 0 }}>
+        <div style={{ padding: "1.5rem 1.5rem 0 1.5rem" }}>
+          <h2 className="text-xl font-normal tracking-tight mb-4 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+            Loan History
+          </h2>
+        </div>
         <div className="overflow-x-auto">
           <table className="data-table">
-            <thead><tr><th>ID</th><th>Book</th><th>Author</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th></tr></thead>
+            <thead>
+              <tr><th>ID</th><th>Book</th><th>Author</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th></tr>
+            </thead>
             <tbody>
-              {history.length === 0 ? <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-8">No records yet</td></tr>
-              : history.map(r => (
+              {history.length === 0 ? (
+                <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-10 text-sm" style={{ fontFamily: "var(--font-body)" }}>No records yet</td></tr>
+              ) : history.map(r => (
                 <tr key={r.id}>
-                  <td className="font-mono text-xs text-[var(--text-tertiary)]">#{r.id}</td><td className="font-semibold text-sm">{r.bookTitle}</td><td className="text-[var(--text-secondary)] text-xs">{r.bookAuthor}</td>
-                  <td className="font-mono text-xs">{r.issueDate}</td><td className="font-mono text-xs">{r.dueDate}</td><td className="font-mono text-xs text-[var(--text-tertiary)]">{r.returnDate || "—"}</td>
-                  <td><span className="badge" style={{background: r.status === BorrowStatus.RETURNED ? "rgba(16,185,129,0.1)" : r.status === BorrowStatus.OVERDUE ? "rgba(239,68,68,0.1)" : "rgba(245,158,11,0.1)", color: r.status === BorrowStatus.RETURNED ? "var(--color-secondary)" : r.status === BorrowStatus.OVERDUE ? "var(--color-danger)" : "var(--color-warning)"}}>{r.status}</span></td>
+                  <td className="text-xs text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>#{r.id}</td>
+                  <td className="text-sm font-medium" style={{ fontFamily: "var(--font-body)" }}>{r.bookTitle}</td>
+                  <td className="text-xs text-[var(--text-secondary)] tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>{r.bookAuthor}</td>
+                  <td className="text-xs tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{r.issueDate}</td>
+                  <td className="text-xs tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{r.dueDate}</td>
+                  <td className="text-xs text-[var(--text-tertiary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{r.returnDate || "—"}</td>
+                  <td>
+                    <span className="badge" style={{
+                      background: r.status === BorrowStatus.RETURNED ? "rgba(45,106,79,0.08)" : r.status === BorrowStatus.OVERDUE ? "rgba(192,57,43,0.08)" : "rgba(184,134,11,0.08)",
+                      color: r.status === BorrowStatus.RETURNED ? "var(--color-success)" : r.status === BorrowStatus.OVERDUE ? "var(--color-danger)" : "var(--color-warning)"
+                    }}>
+                      {r.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

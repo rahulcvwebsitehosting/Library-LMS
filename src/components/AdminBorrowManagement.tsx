@@ -32,31 +32,55 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
   const returnedCount = records.filter(r => r.status === BorrowStatus.RETURNED).length;
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-10 animate-fade-in">
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div><h1 className="page-title">Borrow Management</h1><p className="page-subtitle">Issue, return, and audit all library loans</p></div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <h1 className="page-title">Borrow Management</h1>
+          <p className="page-subtitle">Issue, return, and audit all library loans</p>
+        </div>
         <div className="flex items-center gap-2">
-          <button onClick={fetchAllRecords} className="btn btn-ghost text-xs"><RefreshCw className="w-3.5 h-3.5" />Sync</button>
-          <button onClick={onOpenIssueModal} className="btn btn-primary text-sm"><Plus className="w-4 h-4" />Issue Book</button>
+          <button onClick={fetchAllRecords} className="btn btn-ghost">
+            <span className="flex items-center gap-2">
+              <RefreshCw className="w-3 h-3" strokeWidth={1.5} />Sync
+            </span>
+          </button>
+          <button onClick={onOpenIssueModal} className="btn btn-primary">
+            <span className="flex items-center gap-2">
+              <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />Issue Book
+            </span>
+          </button>
         </div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="stat-card"><div className="stat-icon" style={{background: "rgba(99,102,241,0.08)"}}><Layers className="w-5 h-5 text-indigo-500" /></div><div><p className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Total</p><p className="text-2xl font-extrabold text-[var(--text)]">{records.length}</p></div></div>
-        <div className="stat-card"><div className="stat-icon" style={{background: "rgba(245,158,11,0.08)"}}><Layers className="w-5 h-5 text-amber-500" /></div><div><p className="text-xs font-semibold text-amber-500 uppercase tracking-wider">Active</p><p className="text-2xl font-extrabold text-amber-500">{activeCount}</p></div></div>
-        <div className="stat-card"><div className="stat-icon" style={{background: "rgba(239,68,68,0.08)"}}><Layers className="w-5 h-5 text-red-500" /></div><div><p className="text-xs font-semibold text-red-500 uppercase tracking-wider">Overdue</p><p className="text-2xl font-extrabold text-red-500">{overdueCount}</p></div></div>
-        <div className="stat-card"><div className="stat-icon" style={{background: "rgba(16,185,129,0.08)"}}><Layers className="w-5 h-5 text-emerald-500" /></div><div><p className="text-xs font-semibold text-[var(--color-secondary)] uppercase tracking-wider">Returned</p><p className="text-2xl font-extrabold text-[var(--color-secondary)]">{returnedCount}</p></div></div>
+        {[
+          { label: "Total", value: records.length, color: "var(--text)" },
+          { label: "Active", value: activeCount, color: "var(--color-warning)" },
+          { label: "Overdue", value: overdueCount, color: "var(--color-danger)" },
+          { label: "Returned", value: returnedCount, color: "var(--color-success)" }
+        ].map(item => (
+          <div key={item.label} className="stat-card">
+            <div>
+              <p className="text-[10px] font-medium text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+                {item.label}
+              </p>
+              <p className="text-2xl font-light mt-0.5 tracking-tight" style={{ fontFamily: "var(--font-heading)", color: item.color }}>
+                {item.value}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="card">
-        <div className="flex flex-col sm:flex-row items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
           <div className="relative w-full sm:w-80">
-            <Search className="input-icon" />
-            <input type="text" placeholder="Search by user, book, email..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-9" />
+            <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
+            <input type="text" placeholder="Search by member, book, or email..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-7" style={{ borderBottom: "1px solid var(--border-strong)" }} />
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Filter className="w-4 h-4 text-[var(--text-tertiary)] shrink-0" />
+            <Filter className="w-4 h-4 text-[var(--text-tertiary)] shrink-0" strokeWidth={1.5} />
             <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="select-field w-full sm:w-auto">
               <option value="ALL">All Statuses</option>
               <option value={BorrowStatus.BORROWED}>BORROWED</option>
@@ -67,25 +91,50 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
         </div>
       </div>
 
-      <div className="card overflow-hidden p-0">
+      <div className="card overflow-hidden" style={{ padding: 0 }}>
         <div className="overflow-x-auto">
           <table className="data-table">
-            <thead><tr><th>ID</th><th>Member</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th><th className="text-right">Action</th></tr></thead>
+            <thead>
+              <tr><th>ID</th><th>Member</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th><th className="text-right">Action</th></tr>
+            </thead>
             <tbody>
-              {loading ? <tr><td colSpan={8} className="text-center text-[var(--text-secondary)] py-10">Loading...</td></tr>
-              : filtered.length === 0 ? <tr><td colSpan={8} className="text-center text-[var(--text-secondary)] py-10">No records found</td></tr>
-              : filtered.map(rec => {
+              {loading ? (
+                <tr><td colSpan={8} className="text-center text-[var(--text-secondary)] py-12 text-sm" style={{ fontFamily: "var(--font-body)" }}>Loading...</td></tr>
+              ) : filtered.length === 0 ? (
+                <tr><td colSpan={8} className="text-center text-[var(--text-secondary)] py-12 text-sm" style={{ fontFamily: "var(--font-body)" }}>No records found</td></tr>
+              ) : filtered.map(rec => {
                 const isActive = rec.status === BorrowStatus.BORROWED || rec.status === BorrowStatus.OVERDUE;
                 return (
                   <tr key={rec.id}>
-                    <td className="font-mono text-xs text-[var(--text-tertiary)]">#{rec.id}</td>
-                    <td><p className="font-semibold text-sm">{rec.userName}</p><p className="text-[11px] font-mono text-[var(--text-tertiary)]">{rec.userEmail}</p></td>
-                    <td><p className="text-sm font-semibold line-clamp-1">{rec.bookTitle}</p><p className="text-[11px] font-mono text-[var(--text-tertiary)]">ISBN: {rec.bookIsbn}</p></td>
-                    <td className="font-mono text-xs">{rec.issueDate}</td>
-                    <td className={`font-mono text-xs font-bold ${rec.status === BorrowStatus.OVERDUE ? "text-red-500" : "text-amber-500"}`}>{rec.dueDate}</td>
-                    <td className="font-mono text-xs text-[var(--text-tertiary)]">{rec.returnDate || "—"}</td>
-                    <td><span className="badge" style={{background: rec.status === BorrowStatus.RETURNED ? "rgba(16,185,129,0.1)" : rec.status === BorrowStatus.OVERDUE ? "rgba(239,68,68,0.1)" : "rgba(245,158,11,0.1)", color: rec.status === BorrowStatus.RETURNED ? "var(--color-secondary)" : rec.status === BorrowStatus.OVERDUE ? "var(--color-danger)" : "var(--color-warning)"}}>{rec.status}</span></td>
-                    <td className="text-right">{isActive ? <button onClick={() => handleReturn(rec.id)} disabled={returningId === rec.id} className="btn btn-secondary text-xs px-3 py-1.5">{returningId === rec.id ? "Returning..." : "Return"}</button> : <span className="text-[11px] text-[var(--text-tertiary)] font-medium italic">Completed</span>}</td>
+                    <td className="text-xs text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>#{rec.id}</td>
+                    <td>
+                      <p className="text-sm font-medium" style={{ fontFamily: "var(--font-body)" }}>{rec.userName}</p>
+                      <p className="text-[10px] text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>{rec.userEmail}</p>
+                    </td>
+                    <td>
+                      <p className="text-sm font-medium line-clamp-1" style={{ fontFamily: "var(--font-body)" }}>{rec.bookTitle}</p>
+                      <p className="text-[10px] text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>{rec.bookIsbn}</p>
+                    </td>
+                    <td className="text-xs tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{rec.issueDate}</td>
+                    <td className={`text-xs font-medium tracking-[0.04em] ${rec.status === BorrowStatus.OVERDUE ? "text-[var(--color-danger)]" : "text-[var(--color-warning)]"}`} style={{ fontFamily: "var(--font-body)" }}>{rec.dueDate}</td>
+                    <td className="text-xs text-[var(--text-tertiary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{rec.returnDate || "—"}</td>
+                    <td>
+                      <span className="badge" style={{
+                        background: rec.status === BorrowStatus.RETURNED ? "rgba(45,106,79,0.08)" : rec.status === BorrowStatus.OVERDUE ? "rgba(192,57,43,0.08)" : "rgba(184,134,11,0.08)",
+                        color: rec.status === BorrowStatus.RETURNED ? "var(--color-success)" : rec.status === BorrowStatus.OVERDUE ? "var(--color-danger)" : "var(--color-warning)"
+                      }}>
+                        {rec.status}
+                      </span>
+                    </td>
+                    <td className="text-right">
+                      {isActive ? (
+                        <button onClick={() => handleReturn(rec.id)} disabled={returningId === rec.id} className="btn btn-secondary text-xs" style={{ height: "2.25rem", padding: "0 1rem" }}>
+                          <span>{returningId === rec.id ? "Returning..." : "Return"}</span>
+                        </button>
+                      ) : (
+                        <span className="text-[10px] text-[var(--text-tertiary)] italic tracking-[0.08em] uppercase" style={{ fontFamily: "var(--font-body)" }}>Completed</span>
+                      )}
+                    </td>
                   </tr>
                 );
               })}
