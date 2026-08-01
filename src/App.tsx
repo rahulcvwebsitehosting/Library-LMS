@@ -121,16 +121,16 @@ export default function App() {
 
   return (
     <ThemeContext.Provider value={{ theme: appState.theme, toggleTheme }}>
-      <div className="min-h-screen flex bg-[var(--bg)]">
+      <div className="min-h-screen bg-[var(--bg)] flex">
         <div className="noise-overlay" />
         <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={true} onClose={() => {}} variant="desktop" />
         {appState.sidebarOpen && <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={appState.sidebarOpen} onClose={toggleSidebar} variant="mobile" />}
 
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 relative">
           <Header auth={auth} onOpenAuthModal={() => setIsAuthModalOpen(true)} onLogout={handleLogout} onOpenProfile={() => setIsProfileModalOpen(true)} onToggleSidebar={toggleSidebar} onToggleTheme={toggleTheme} theme={appState.theme} />
 
-          <main className="flex-1 p-6 md:p-10 lg:p-12 overflow-auto bg-[var(--bg)]">
-            <div className="mx-auto" style={{ maxWidth: "100%" }}>
+          <main className="flex-1 overflow-auto bg-[var(--bg)]">
+            <div className="w-full max-w-[1400px] mx-auto px-8 md:px-14 lg:px-20 py-10 md:py-14">
               {activeTab === "catalog" && <BookCatalog auth={auth} onOpenAddModal={() => { setBookToEdit(null); setIsBookModalOpen(true); }} onOpenEditModal={(book) => { setBookToEdit(book); setIsBookModalOpen(true); }} onIssueBookForMember={handleIssueBookForCurrentMember} onDeleteBook={handleDeleteBook} refreshTrigger={refreshTrigger} />}
               {activeTab === "my-loans" && auth.user && <MemberDashboard auth={auth} onReturnBook={handleReturnBook} refreshTrigger={refreshTrigger} />}
               {activeTab === "admin-borrows" && auth.user?.role === Role.ADMIN && <AdminBorrowManagement auth={auth} onOpenIssueModal={() => setIsIssueModalOpen(true)} onReturnBook={handleReturnBook} refreshTrigger={refreshTrigger} />}
