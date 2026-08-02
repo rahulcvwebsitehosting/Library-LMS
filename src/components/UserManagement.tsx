@@ -4,6 +4,14 @@ import { User, Role, AuthState } from "../types";
 
 interface UserManagementProps { auth: AuthState; refreshTrigger: number; }
 
+// Sample users so the page works without a backend
+const SAMPLE_USERS: User[] = [
+  { id: 1, name: "Admin User", email: "admin@library.com", role: Role.ADMIN, isActive: true, createdAt: "2026-01-05T10:00:00Z" },
+  { id: 2, name: "John Member", email: "john@library.com", role: Role.MEMBER, isActive: true, createdAt: "2026-02-11T10:00:00Z" },
+  { id: 3, name: "Sara Wilson", email: "sara@library.com", role: Role.MEMBER, isActive: true, createdAt: "2026-03-02T10:00:00Z" },
+  { id: 4, name: "David Chen", email: "david@library.com", role: Role.MEMBER, isActive: false, createdAt: "2026-04-18T10:00:00Z" }
+];
+
 export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTrigger }) => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(false);
@@ -18,7 +26,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
   const fetchUsers = useCallback(async () => {
     if (!auth.token) return; setLoading(true);
     try { const res = await fetch("/api/users", { headers: { Authorization: `Bearer ${auth.token}` } }); if (!res.ok) throw new Error("Failed"); const data = await res.json(); setUsers(data || []); }
-    catch (err) { console.error(err); } finally { setLoading(false); }
+    catch (err) { console.error(err); setUsers(SAMPLE_USERS); } finally { setLoading(false); }
   }, [auth.token, refreshTrigger]);
   useEffect(() => { fetchUsers(); }, [fetchUsers]);
 

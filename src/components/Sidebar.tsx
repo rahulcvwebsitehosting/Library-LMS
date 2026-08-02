@@ -1,5 +1,5 @@
 import React from "react";
-import { BookOpen, Shield, Code2, BookMarked, Users, Layers, X } from "lucide-react";
+import { BookOpen, Code2, BookMarked, Users, Layers, X } from "lucide-react";
 import { AuthState, Role } from "../types";
 
 interface SidebarProps {
@@ -8,10 +8,11 @@ interface SidebarProps {
   setActiveTab: (tab: string) => void;
   isOpen: boolean;
   onClose: () => void;
+  onSwitchRole: (role: Role) => void;
   variant?: "desktop" | "mobile";
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ auth, activeTab, setActiveTab, isOpen, onClose, variant = "desktop" }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ auth, activeTab, setActiveTab, isOpen, onClose, onSwitchRole, variant = "desktop" }) => {
   const navItems = [
     { id: "catalog", label: "Catalog", icon: BookOpen, role: null },
     { id: "my-loans", label: "My Loans", icon: BookMarked, role: Role.MEMBER },
@@ -25,7 +26,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ auth, activeTab, setActiveTab,
       <div className="px-6 py-7 border-b border-[var(--border)]">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-normal tracking-[-0.02em] leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+            <h2 className="text-xl font-normal leading-normal tracking-[-0.01em]" style={{ fontFamily: "var(--font-heading)" }}>
               LibCore
             </h2>
             <p className="text-[10px] mt-1 text-[var(--text-tertiary)] uppercase tracking-[0.25em] font-medium" style={{ fontFamily: "var(--font-body)" }}>
@@ -41,19 +42,36 @@ export const Sidebar: React.FC<SidebarProps> = ({ auth, activeTab, setActiveTab,
       </div>
 
       {auth.user && (
-        <div className="px-6 py-5 border-b border-[var(--border)]">
+        <div className="px-6 py-5 border-b border-[var(--border)] space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 flex items-center justify-center bg-[var(--bg-inverse)] text-[var(--text-inverse)] text-xs font-medium tracking-wider" style={{ fontFamily: "var(--font-body)" }}>
               {auth.user.name.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-[var(--text)] truncate" style={{ fontFamily: "var(--font-body)" }}>
+              <p className="text-sm font-medium text-[var(--text)] truncate leading-normal" style={{ fontFamily: "var(--font-body)" }}>
                 {auth.user.name}
               </p>
-              <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-[0.2em] font-medium" style={{ fontFamily: "var(--font-body)" }}>
+              <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-[0.2em] font-medium leading-normal" style={{ fontFamily: "var(--font-body)" }}>
                 {auth.user.role.toLowerCase()}
               </p>
             </div>
+          </div>
+
+          <div className="flex items-center border border-[var(--border)] p-1" role="group" aria-label="View as">
+            <button
+              onClick={() => onSwitchRole(Role.MEMBER)}
+              className={`flex-1 py-1.5 text-[10px] uppercase tracking-[0.12em] font-medium transition-all duration-500 leading-none
+                ${auth.user.role === Role.MEMBER ? "bg-[var(--bg-inverse)] text-[var(--text-inverse)]" : "text-[var(--text-secondary)] hover:text-[var(--text)]"}`}
+              style={{ fontFamily: "var(--font-body)" }}>
+              Member
+            </button>
+            <button
+              onClick={() => onSwitchRole(Role.ADMIN)}
+              className={`flex-1 py-1.5 text-[10px] uppercase tracking-[0.12em] font-medium transition-all duration-500 leading-none
+                ${auth.user.role === Role.ADMIN ? "bg-[var(--bg-inverse)] text-[var(--text-inverse)]" : "text-[var(--text-secondary)] hover:text-[var(--text)]"}`}
+              style={{ fontFamily: "var(--font-body)" }}>
+              Admin
+            </button>
           </div>
         </div>
       )}

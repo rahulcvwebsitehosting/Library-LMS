@@ -4,6 +4,25 @@ import { BorrowRecordResponse, BorrowStatus, AuthState } from "../types";
 
 interface MemberDashboardProps { auth: AuthState; onReturnBook: (recordId: number) => Promise<void>; refreshTrigger: number; }
 
+// Sample loan data so the page works without a backend
+const SAMPLE_HISTORY: BorrowRecordResponse[] = [
+  {
+    id: 1, userId: 2, userName: "John Member", userEmail: "john@library.com",
+    bookId: 1, bookTitle: "The Great Gatsby", bookAuthor: "F. Scott Fitzgerald", bookIsbn: "978-0-7432-7356-5",
+    issueDate: "2026-07-18", dueDate: "2026-08-08", returnDate: null, status: BorrowStatus.BORROWED
+  },
+  {
+    id: 2, userId: 2, userName: "John Member", userEmail: "john@library.com",
+    bookId: 2, bookTitle: "1984", bookAuthor: "George Orwell", bookIsbn: "978-0-452-28423-4",
+    issueDate: "2026-06-20", dueDate: "2026-07-11", returnDate: null, status: BorrowStatus.OVERDUE
+  },
+  {
+    id: 3, userId: 2, userName: "John Member", userEmail: "john@library.com",
+    bookId: 3, bookTitle: "To Kill a Mockingbird", bookAuthor: "Harper Lee", bookIsbn: "978-0-06-112008-4",
+    issueDate: "2026-05-02", dueDate: "2026-05-23", returnDate: "2026-05-20", status: BorrowStatus.RETURNED
+  }
+];
+
 export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturnBook, refreshTrigger }) => {
   const [history, setHistory] = useState<BorrowRecordResponse[]>([]);
   const [loading, setLoading] = useState(false);
@@ -12,7 +31,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
   const fetchHistory = useCallback(async () => {
     if (!auth.user || !auth.token) return; setLoading(true);
     try { const res = await fetch(`/api/borrow/user/${auth.user.id}`, { headers: { Authorization: `Bearer ${auth.token}` } }); if (!res.ok) throw new Error("Failed"); const data = await res.json(); setHistory(data || []); }
-    catch (err: any) { console.error(err); }
+    catch (err: any) { console.error(err); setHistory(SAMPLE_HISTORY); }
     finally { setLoading(false); }
   }, [auth, refreshTrigger]);
 
@@ -72,7 +91,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
       )}
 
       <div className="card">
-        <h2 className="text-xl font-normal tracking-tight mb-6 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 className="text-xl font-normal leading-normal mb-6 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
           <Clock className="w-5 h-5" strokeWidth={1.5} style={{ color: "var(--accent)" }} />
           Currently Borrowed
         </h2>
@@ -101,7 +120,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
                         {item.bookIsbn}
                       </span>
                     </div>
-                    <h3 className="text-base font-normal leading-snug tracking-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                    <h3 className="text-base font-normal leading-normal" style={{ fontFamily: "var(--font-heading)" }}>
                       {item.bookTitle}
                     </h3>
                     <p className="text-xs text-[var(--text-secondary)] mt-1 tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
@@ -133,7 +152,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
 
       <div className="card overflow-hidden" style={{ padding: 0 }}>
         <div style={{ padding: "1.5rem 1.5rem 0 1.5rem" }}>
-          <h2 className="text-xl font-normal tracking-tight mb-4 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 className="text-xl font-normal leading-normal mb-4 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
             Loan History
           </h2>
         </div>

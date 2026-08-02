@@ -4,6 +4,30 @@ import { BorrowRecordResponse, BorrowStatus, AuthState } from "../types";
 
 interface AdminBorrowManagementProps { auth: AuthState; onOpenIssueModal: () => void; onReturnBook: (recordId: number) => Promise<void>; refreshTrigger: number; }
 
+// Sample borrow records so the page works without a backend
+const SAMPLE_RECORDS: BorrowRecordResponse[] = [
+  {
+    id: 1, userId: 2, userName: "John Member", userEmail: "john@library.com",
+    bookId: 1, bookTitle: "The Great Gatsby", bookAuthor: "F. Scott Fitzgerald", bookIsbn: "978-0-7432-7356-5",
+    issueDate: "2026-07-18", dueDate: "2026-08-08", returnDate: null, status: BorrowStatus.BORROWED
+  },
+  {
+    id: 2, userId: 3, userName: "Sara Wilson", userEmail: "sara@library.com",
+    bookId: 2, bookTitle: "1984", bookAuthor: "George Orwell", bookIsbn: "978-0-452-28423-4",
+    issueDate: "2026-06-20", dueDate: "2026-07-11", returnDate: null, status: BorrowStatus.OVERDUE
+  },
+  {
+    id: 3, userId: 2, userName: "John Member", userEmail: "john@library.com",
+    bookId: 3, bookTitle: "To Kill a Mockingbird", bookAuthor: "Harper Lee", bookIsbn: "978-0-06-112008-4",
+    issueDate: "2026-05-02", dueDate: "2026-05-23", returnDate: "2026-05-20", status: BorrowStatus.RETURNED
+  },
+  {
+    id: 4, userId: 3, userName: "Sara Wilson", userEmail: "sara@library.com",
+    bookId: 5, bookTitle: "Pride and Prejudice", bookAuthor: "Jane Austen", bookIsbn: "978-0-14-143951-8",
+    issueDate: "2026-06-05", dueDate: "2026-06-26", returnDate: "2026-06-24", status: BorrowStatus.RETURNED
+  }
+];
+
 export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ auth, onOpenIssueModal, onReturnBook, refreshTrigger }) => {
   const [records, setRecords] = useState<BorrowRecordResponse[]>([]);
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -14,7 +38,7 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
   const fetchAllRecords = useCallback(async () => {
     if (!auth.token) return; setLoading(true);
     try { const res = await fetch("/api/borrow/all", { headers: { Authorization: `Bearer ${auth.token}` } }); if (!res.ok) throw new Error("Failed"); const data = await res.json(); setRecords(data || []); }
-    catch (err) { console.error(err); } finally { setLoading(false); }
+    catch (err) { console.error(err); setRecords(SAMPLE_RECORDS); } finally { setLoading(false); }
   }, [auth, refreshTrigger]);
 
   useEffect(() => { fetchAllRecords(); }, [fetchAllRecords]);

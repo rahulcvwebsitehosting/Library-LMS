@@ -8,7 +8,6 @@ import { UserManagement } from "./components/UserManagement";
 import { SpringBootCodeHub } from "./components/SpringBootCodeHub";
 import { BookModal } from "./components/BookModal";
 import { IssueBookModal } from "./components/IssueBookModal";
-import { AuthModal } from "./components/AuthModal";
 import { UserProfileModal } from "./components/UserProfileModal";
 import { Toast } from "./components/Toast";
 import { AuthState, Book, Role, Theme, AppState, User } from "./types";
@@ -16,8 +15,25 @@ import { AuthState, Book, Role, Theme, AppState, User } from "./types";
 const ThemeContext = React.createContext({ theme: 'light' as Theme, toggleTheme: () => {} });
 export const useTheme = () => React.useContext(ThemeContext);
 
+// Demo users — no backend, so the app always runs signed in
+const DEMO_ADMIN: User = { id: 1, name: "Admin User", email: "admin@library.com", role: Role.ADMIN, isActive: true, createdAt: new Date().toISOString() };
+const DEMO_MEMBER: User = { id: 2, name: "John Member", email: "john@library.com", role: Role.MEMBER, isActive: true, createdAt: new Date().toISOString() };
+
+const loadInitialAuth = (): AuthState => {
+  const storedUser = localStorage.getItem("library_user_data");
+  if (storedUser) {
+    try {
+      const u = JSON.parse(storedUser);
+      if (u && typeof u.id === "number" && u.name) {
+        return { token: "demo-" + u.id, user: u };
+      }
+    } catch { /* ignore malformed storage */ }
+  }
+  return { token: "demo-1", user: DEMO_ADMIN };
+};
+
 export default function App() {
-  const [auth, setAuth] = useState<AuthState>({ token: localStorage.getItem("library_jwt_token"), user: null });
+  const [auth, setAuth] = useState<AuthState>(loadInitialAuth);
   const [activeTab, setActiveTab] = useState("catalog");
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [appState, setAppState] = useState<AppState>({
@@ -25,7 +41,6 @@ export default function App() {
     sidebarOpen: false
   });
 
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
   const [isIssueModalOpen, setIsIssueModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
@@ -46,39 +61,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    // Restore user from localStorage if no backend
-    const storedToken = localStorage.getItem("library_jwt_token");
-    const storedUser = localStorage.getItem("library_user_data");
-    if (storedToken && storedUser && storedToken.startsWith("demo-")) {
-      try {
-        setAuth({ token: storedToken, user: JSON.parse(storedUser) });
-      } catch { /* ignore */ }
-      return;
-    }
-    if (storedToken) {
-      fetch("/api/auth/me", { headers: { Authorization: `Bearer ${storedToken}` } })
-        .then(res => res.ok ? res.json() : Promise.reject())
-        .then(user => setAuth({ token: storedToken, user }))
-        .catch(() => {
-          // Backend unreachable — fall back to stored user
-          if (storedUser) {
-            try { setAuth({ token: storedToken, user: JSON.parse(storedUser) }); } catch { /* ignore */ }
-          } else {
-            localStorage.removeItem("library_jwt_token");
-            localStorage.removeItem("library_user_data");
-            setAuth({ token: null, user: null });
-          }
-        });
-    }
-  }, []);
+    // Persist demo auth so a refresh keeps the same view
+    localStorage.setItem("library_jwt_token", auth.token || "demo-1");
+    if (auth.user) localStorage.setItem("library_user_data", JSON.stringify(auth.user));
+  }, [auth]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', appState.theme === 'dark');
   }, [appState.theme]);
 
-  const handleLogout = useCallback(() => {
-    localStorage.removeItem("library_jwt_token"); localStorage.removeItem("library_user_data");
-    setAuth({ token: null, user: null }); setActiveTab("catalog"); showToast("Signed out successfully");
+  const handleSwitchRole = useCallback((role: Role) => {
+    const demoUser = role === Role.ADMIN ? DEMO_ADMIN : DEMO_MEMBER;
+    const nextAuth: AuthState = { token: "demo-" + demoUser.id, user: demoUser };
+    localStorage.setItem("library_jwt_token", nextAuth.token || "demo-1");
+    localStorage.setItem("library_user_data", JSON.stringify(demoUser));
+    setAuth(nextAuth);
+    setActiveTab("catalog");
+    showToast(`Now viewing as ${role.toLowerCase()}`);
   }, [showToast]);
 
   const handleSaveBook = useCallback(async (bookData: Partial<Book>) => {
@@ -127,7 +126,7 @@ export default function App() {
   }, [auth.token, showToast]);
 
   const handleIssueBookForCurrentMember = useCallback(async (bookId: number) => {
-    if (!auth.user) { setIsAuthModalOpen(true); throw new Error("Please sign in to borrow books."); }
+    if (!auth.user) throw new Error("No active user");
     return await handleIssueBook(auth.user.id, bookId);
   }, [auth.user, handleIssueBook]);
 
@@ -169,11 +168,11 @@ export default function App() {
       {/* CSS grid layout — sidebar + content, no overlap possible */}
       <div className="app-grid">
         {/* Desktop sidebar */}
-        <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={true} onClose={() => {}} variant="desktop" />
+        <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={true} onClose={() => {}} onSwitchRole={handleSwitchRole} variant="desktop" />
 
         {/* Main column */}
         <div style={{ display: "flex", flexDirection: "column", minWidth: 0, minHeight: "100vh" }}>
-          <Header auth={auth} onOpenAuthModal={() => setIsAuthModalOpen(true)} onLogout={handleLogout} onOpenProfile={() => setIsProfileModalOpen(true)} onToggleSidebar={toggleSidebar} onToggleTheme={toggleTheme} theme={appState.theme} />
+          <Header auth={auth} onOpenProfile={() => setIsProfileModalOpen(true)} onToggleSidebar={toggleSidebar} onToggleTheme={toggleTheme} theme={appState.theme} />
           <main style={{ flex: 1, overflowY: "auto", background: "var(--bg)" }}>
             <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "2rem 1.5rem" }} className="md:py-12 md:px-10">
               {activeTab === "catalog" && <BookCatalog auth={auth} onOpenAddModal={() => { setBookToEdit(null); setIsBookModalOpen(true); }} onOpenEditModal={(book) => { setBookToEdit(book); setIsBookModalOpen(true); }} onIssueBookForMember={handleIssueBookForCurrentMember} onDeleteBook={handleDeleteBook} refreshTrigger={refreshTrigger} />}
@@ -186,7 +185,7 @@ export default function App() {
         </div>
 
         {/* Mobile sidebar overlay */}
-        {appState.sidebarOpen && <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={appState.sidebarOpen} onClose={toggleSidebar} variant="mobile" />}
+        {appState.sidebarOpen && <Sidebar auth={auth} activeTab={activeTab} setActiveTab={setActiveTab} isOpen={appState.sidebarOpen} onClose={toggleSidebar} onSwitchRole={handleSwitchRole} variant="mobile" />}
       </div>
 
       {/* Noise overlay — fixed, pointer-events none, z-index 0 so it's below everything */}
@@ -204,7 +203,6 @@ export default function App() {
       />
 
       {toast && <Toast message={toast.message} type={toast.type} />}
-      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} onLoginSuccess={(newAuth) => { setAuth(newAuth); showToast(`Welcome, ${newAuth.user?.name}`); }} />
       <BookModal isOpen={isBookModalOpen} onClose={() => { setIsBookModalOpen(false); setBookToEdit(null); }} bookToEdit={bookToEdit} onSaveBook={handleSaveBook} />
       <IssueBookModal isOpen={isIssueModalOpen} onClose={() => setIsIssueModalOpen(false)} auth={auth} onIssueBook={handleIssueBook} />
       <UserProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} auth={auth} onUpdateUser={handleUpdateUser} />

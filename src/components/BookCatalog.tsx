@@ -164,7 +164,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg font-normal leading-tight tracking-tight line-clamp-2" style={{ fontFamily: "var(--font-heading)" }}>
+                  <h3 className="text-lg font-normal leading-normal line-clamp-2" style={{ fontFamily: "var(--font-heading)" }}>
                     {book.title}
                   </h3>
                   <p className="text-xs text-[var(--text-secondary)] mt-1.5 tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
