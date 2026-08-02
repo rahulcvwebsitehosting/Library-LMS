@@ -442,7 +442,7 @@ export const SpringBootCodeHub: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* File Tree */}
         <div className="lg:col-span-4 card max-h-[750px] overflow-y-auto">
-          <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--text-secondary)] mb-4 flex items-center gap-2 pb-3 border-b border-[var(--border)]" style={{ fontFamily: "var(--font-body)" }}>
+          <h2 className="text-xs font-medium  text-[var(--text-secondary)] mb-4 flex items-center gap-2 pb-3 border-b border-[var(--border)]" style={{ fontFamily: "var(--font-body)" }}>
             <FolderTree className="w-4 h-4" strokeWidth={1.5} style={{ color: "var(--accent)" }} />
             Project Explorer
           </h2>
@@ -452,7 +452,7 @@ export const SpringBootCodeHub: React.FC = () => {
               const filesInCategory = fileList.filter(f => f.category === category);
               return (
                 <div key={category} className="space-y-1">
-                  <span className="text-[10px] font-medium text-[var(--text-tertiary)] uppercase tracking-[0.2em] block px-2" style={{ fontFamily: "var(--font-body)" }}>
+                  <span className="text-xs font-medium text-[var(--text-tertiary)]  block px-2" style={{ fontFamily: "var(--font-body)" }}>
                     {category}
                   </span>
                   {filesInCategory.map((file) => {
@@ -486,11 +486,11 @@ export const SpringBootCodeHub: React.FC = () => {
         {/* Code Viewer */}
         <div className="lg:col-span-8 card flex flex-col overflow-hidden" style={{ padding: 0 }}>
           <div className="px-5 py-3 border-b border-[var(--border)] bg-[var(--bg-secondary)] flex items-center justify-between">
-            <span className="text-xs tracking-[0.04em] font-medium text-[var(--text)] flex items-center gap-2" style={{ fontFamily: "'JetBrains Mono', 'Fira Code', monospace" }}>
+            <span className="text-xs  font-medium text-[var(--text)] flex items-center gap-2" style={{ fontFamily: "'JetBrains Mono', 'Fira Code', monospace" }}>
               <FileCode className="w-4 h-4" strokeWidth={1.5} style={{ color: "var(--accent)" }} />
               {selectedFilePath}
             </span>
-            <span className="text-[10px] tracking-[0.15em] uppercase font-medium px-2 py-0.5 border border-[var(--border)] text-[var(--text-secondary)]" style={{ fontFamily: "var(--font-body)", background: "var(--bg)" }}>
+            <span className="text-xs  font-medium px-2 py-0.5 border border-[var(--border)] text-[var(--text-secondary)]" style={{ fontFamily: "var(--font-body)", background: "var(--bg)" }}>
               {selectedFilePath.endsWith(".java")
                 ? "Java Source"
                 : selectedFilePath.endsWith(".xml")
@@ -502,7 +502,7 @@ export const SpringBootCodeHub: React.FC = () => {
           <div className="p-5 overflow-x-auto max-h-[680px] leading-relaxed" style={{ fontFamily: "'JetBrains Mono', 'Fira Code', monospace", fontSize: "0.75rem", color: "var(--text-secondary)" }}>
             {loading ? (
               <div className="py-20 text-center text-[var(--text-tertiary)]">
-                <p style={{ fontFamily: "var(--font-body)" }} className="text-xs tracking-[0.08em]">Loading source code...</p>
+                <p style={{ fontFamily: "var(--font-body)" }} className="text-xs ">Loading source code...</p>
               </div>
             ) : (
               <pre className="whitespace-pre">{fileContent}</pre>

@@ -103,16 +103,16 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
           <div className="sm:col-span-5">
             <div className="relative">
-              <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
               <input type="text" placeholder="Search by title, author, or ISBN..." value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-                className="input-field pl-7" style={{ borderBottom: "1px solid var(--border-strong)" }} />
+                className="input-field pl-9" style={{ borderBottom: "1px solid var(--border-strong)" }} />
             </div>
           </div>
           <div className="sm:col-span-3">
             <div className="relative">
-              <Filter className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
-              <select value={selectedGenre} onChange={(e) => { setSelectedGenre(e.target.value); setPage(0); }} className="select-field pl-7">
+              <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
+              <select value={selectedGenre} onChange={(e) => { setSelectedGenre(e.target.value); setPage(0); }} className="select-field pl-9">
                 {genres.map(g => <option key={g} value={g}>{g === "ALL" ? "All Genres" : g}</option>)}
               </select>
             </div>
@@ -125,7 +125,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
             </select>
           </div>
           <div className="sm:col-span-2 flex items-center gap-2">
-            <label className="flex items-center gap-2 cursor-pointer text-xs tracking-[0.12em] uppercase font-medium text-[var(--text-secondary)] select-none" style={{ fontFamily: "var(--font-body)" }}>
+            <label className="flex items-center gap-2 cursor-pointer text-xs  font-medium text-[var(--text-secondary)] select-none" style={{ fontFamily: "var(--font-body)" }}>
               <input type="checkbox" checked={onlyAvailable} onChange={(e) => setOnlyAvailable(e.target.checked)} className="accent-[var(--accent)]" />
               Available
             </label>
@@ -144,7 +144,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
         <div className="empty-state">
           <BookMarked className="w-16 h-16 empty-state-icon mx-auto" strokeWidth={1} />
           <p className="text-sm font-medium text-[var(--text-secondary)] mt-4" style={{ fontFamily: "var(--font-body)" }}>No books found</p>
-          <p className="text-xs text-[var(--text-tertiary)] mt-1 tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>Adjust your search filters</p>
+          <p className="text-xs text-[var(--text-tertiary)] mt-1 " style={{ fontFamily: "var(--font-body)" }}>Adjust your search filters</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -159,27 +159,27 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
                       {book.genre}
                     </span>
                     {book.publicationYear && (
-                      <span className="text-xs text-[var(--text-tertiary)] tracking-[0.08em]" style={{ fontFamily: "var(--font-body)" }}>
+                      <span className="text-xs text-[var(--text-tertiary)] " style={{ fontFamily: "var(--font-body)" }}>
                         {book.publicationYear}
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg font-normal leading-normal line-clamp-2" style={{ fontFamily: "var(--font-heading)" }}>
+                  <h3 className="text-lg  leading-normal line-clamp-2" style={{ fontFamily: "var(--font-heading)" }}>
                     {book.title}
                   </h3>
-                  <p className="text-xs text-[var(--text-secondary)] mt-1.5 tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1.5 " style={{ fontFamily: "var(--font-body)" }}>
                     {book.author}
                   </p>
-                  <p className="text-[11px] text-[var(--text-tertiary)] mt-1 tracking-wider" style={{ fontFamily: "var(--font-body)" }}>
+                  <p className="text-[11px] text-[var(--text-tertiary)] mt-1 tracking-wide" style={{ fontFamily: "var(--font-body)" }}>
                     {book.isbn}
                   </p>
                 </div>
 
                 <div className="mt-5 pt-5 border-t border-[var(--border)] space-y-4">
                   <div>
-                    <div className="flex justify-between items-center text-[10px] mb-2">
-                      <span className="text-[var(--text-tertiary)] uppercase tracking-[0.2em] font-medium" style={{ fontFamily: "var(--font-body)" }}>Stock</span>
-                      <span className={`font-semibold tracking-wider ${isAvailable ? "text-[var(--color-success)]" : "text-[var(--color-danger)]"}`} style={{ fontFamily: "var(--font-body)" }}>
+                    <div className="flex justify-between items-center text-xs mb-2">
+                      <span className="text-[var(--text-tertiary)]  font-medium" style={{ fontFamily: "var(--font-body)" }}>Stock</span>
+                      <span className={`font-semibold tracking-wide ${isAvailable ? "text-[var(--color-success)]" : "text-[var(--color-danger)]"}`} style={{ fontFamily: "var(--font-body)" }}>
                         {book.availableCopies}/{book.totalCopies}
                       </span>
                     </div>
@@ -192,7 +192,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
                     {auth.user?.role === Role.ADMIN ? (
                       <>
                         <button onClick={() => handleBorrow(book.id)} disabled={!isAvailable || borrowingId === book.id}
-                          className="flex-1 py-2.5 text-xs tracking-[0.15em] uppercase font-medium transition-all duration-500 disabled:opacity-30 border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--text)]" style={{ fontFamily: "var(--font-body)" }}>
+                          className="flex-1 py-2.5 text-xs  font-medium transition-all duration-500 disabled:opacity-30 border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--text)]" style={{ fontFamily: "var(--font-body)" }}>
                           Issue
                         </button>
                         <button onClick={() => onOpenEditModal(book)}
@@ -206,7 +206,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
                       </>
                     ) : (
                       <button onClick={() => handleBorrow(book.id)} disabled={!isAvailable || borrowingId === book.id}
-                        className={`w-full py-2.5 text-xs tracking-[0.15em] uppercase font-medium transition-all duration-500 ${isAvailable ? "btn btn-primary" : "border border-[var(--border)] text-[var(--text-tertiary)] cursor-not-allowed"}`}>
+                        className={`w-full py-2.5 text-xs  font-medium transition-all duration-500 ${isAvailable ? "btn btn-primary" : "border border-[var(--border)] text-[var(--text-tertiary)] cursor-not-allowed"}`}>
                         <span className="flex items-center justify-center gap-2">
                           <BookMarked className="w-3.5 h-3.5" strokeWidth={1.5} />
                           {borrowingId === book.id ? "Issuing..." : isAvailable ? "Borrow" : "Unavailable"}
@@ -228,7 +228,7 @@ export const BookCatalog: React.FC<BookCatalogProps> = ({ auth, onOpenAddModal, 
             className="p-2 border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--text)] transition-all duration-500 disabled:opacity-20">
             <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
           </button>
-          <span className="text-xs font-medium text-[var(--text-secondary)] tracking-[0.12em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
+          <span className="text-xs font-medium text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
             Page {page + 1} of {totalPages}
           </span>
           <button disabled={page >= totalPages - 1} onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}

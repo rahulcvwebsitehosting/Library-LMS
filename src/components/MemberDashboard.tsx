@@ -70,10 +70,10 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
               <item.icon className="w-5 h-5" strokeWidth={1.5} style={{ color: item.color }} />
             </div>
             <div>
-              <p className="text-[10px] font-medium text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              <p className="text-xs font-medium text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                 {item.label}
               </p>
-              <p className="text-2xl font-light mt-0.5 tracking-tight" style={{ fontFamily: "var(--font-heading)", color: "var(--text)" }}>
+              <p className="text-2xl font-semibold mt-1" style={{ fontFamily: "var(--font-heading)", color: "var(--text)" }}>
                 {item.value}
               </p>
             </div>
@@ -91,14 +91,14 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
       )}
 
       <div className="card">
-        <h2 className="text-xl font-normal leading-normal mb-6 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 className="text-xl  leading-normal mb-6 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
           <Clock className="w-5 h-5" strokeWidth={1.5} style={{ color: "var(--accent)" }} />
           Currently Borrowed
         </h2>
         {loading ? (
           <p className="text-sm text-[var(--text-secondary)] text-center py-12" style={{ fontFamily: "var(--font-body)" }}>Loading...</p>
         ) : activeLoans.length === 0 ? (
-          <p className="text-sm text-[var(--text-secondary)] text-center py-12 tracking-[0.04em]" style={{ fontFamily: "var(--font-body)", background: "var(--bg-secondary)" }}>
+          <p className="text-sm text-[var(--text-secondary)] text-center py-12 " style={{ fontFamily: "var(--font-body)", background: "var(--bg-secondary)" }}>
             No active borrows
           </p>
         ) : (
@@ -116,24 +116,24 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
                       }}>
                         {item.status}
                       </span>
-                      <span className="text-[10px] text-[var(--text-tertiary)] tracking-[0.08em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
+                      <span className="text-xs text-[var(--text-tertiary)] " style={{ fontFamily: "var(--font-body)" }}>
                         {item.bookIsbn}
                       </span>
                     </div>
-                    <h3 className="text-base font-normal leading-normal" style={{ fontFamily: "var(--font-heading)" }}>
+                    <h3 className="text-base  leading-normal" style={{ fontFamily: "var(--font-heading)" }}>
                       {item.bookTitle}
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] mt-1 tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>
+                    <p className="text-xs text-[var(--text-secondary)] mt-1 " style={{ fontFamily: "var(--font-body)" }}>
                       {item.bookAuthor}
                     </p>
                     <div className="mt-4 pt-4 border-t border-[var(--border)] grid grid-cols-2 gap-4 text-xs">
                       <div>
-                        <span className="text-[10px] text-[var(--text-tertiary)] block uppercase tracking-[0.2em] mb-1" style={{ fontFamily: "var(--font-body)" }}>Issue</span>
-                        <span className="tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{item.issueDate}</span>
+                        <span className="text-xs text-[var(--text-tertiary)] block  mb-1" style={{ fontFamily: "var(--font-body)" }}>Issue</span>
+                        <span className="" style={{ fontFamily: "var(--font-body)" }}>{item.issueDate}</span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-[var(--text-tertiary)] block uppercase tracking-[0.2em] mb-1" style={{ fontFamily: "var(--font-body)" }}>Due</span>
-                        <span className={`font-medium tracking-[0.04em] ${isOverdue ? "text-[var(--color-danger)]" : "text-[var(--color-warning)]"}`} style={{ fontFamily: "var(--font-body)" }}>
+                        <span className="text-xs text-[var(--text-tertiary)] block  mb-1" style={{ fontFamily: "var(--font-body)" }}>Due</span>
+                        <span className={`font-medium  ${isOverdue ? "text-[var(--color-danger)]" : "text-[var(--color-warning)]"}`} style={{ fontFamily: "var(--font-body)" }}>
                           {item.dueDate}
                         </span>
                       </div>
@@ -152,7 +152,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
 
       <div className="card overflow-hidden" style={{ padding: 0 }}>
         <div style={{ padding: "1.5rem 1.5rem 0 1.5rem" }}>
-          <h2 className="text-xl font-normal leading-normal mb-4 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 className="text-xl  leading-normal mb-4 flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
             Loan History
           </h2>
         </div>
@@ -166,12 +166,12 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({ auth, onReturn
                 <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-10 text-sm" style={{ fontFamily: "var(--font-body)" }}>No records yet</td></tr>
               ) : history.map(r => (
                 <tr key={r.id}>
-                  <td className="text-xs text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>#{r.id}</td>
+                  <td className="text-xs text-[var(--text-tertiary)] tracking-wide" style={{ fontFamily: "var(--font-body)" }}>#{r.id}</td>
                   <td className="text-sm font-medium" style={{ fontFamily: "var(--font-body)" }}>{r.bookTitle}</td>
-                  <td className="text-xs text-[var(--text-secondary)] tracking-[0.04em] uppercase" style={{ fontFamily: "var(--font-body)" }}>{r.bookAuthor}</td>
-                  <td className="text-xs tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{r.issueDate}</td>
-                  <td className="text-xs tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{r.dueDate}</td>
-                  <td className="text-xs text-[var(--text-tertiary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{r.returnDate || "—"}</td>
+                  <td className="text-xs text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>{r.bookAuthor}</td>
+                  <td className="text-xs " style={{ fontFamily: "var(--font-body)" }}>{r.issueDate}</td>
+                  <td className="text-xs " style={{ fontFamily: "var(--font-body)" }}>{r.dueDate}</td>
+                  <td className="text-xs text-[var(--text-tertiary)] " style={{ fontFamily: "var(--font-body)" }}>{r.returnDate || "—"}</td>
                   <td>
                     <span className="badge" style={{
                       background: r.status === BorrowStatus.RETURNED ? "rgba(45,106,79,0.08)" : r.status === BorrowStatus.OVERDUE ? "rgba(192,57,43,0.08)" : "rgba(184,134,11,0.08)",

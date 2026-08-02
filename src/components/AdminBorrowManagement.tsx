@@ -86,10 +86,10 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
         ].map(item => (
           <div key={item.label} className="stat-card">
             <div>
-              <p className="text-[10px] font-medium text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              <p className="text-xs font-medium text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                 {item.label}
               </p>
-              <p className="text-2xl font-light mt-0.5 tracking-tight" style={{ fontFamily: "var(--font-heading)", color: item.color }}>
+              <p className="text-2xl font-semibold mt-1" style={{ fontFamily: "var(--font-heading)", color: item.color }}>
                 {item.value}
               </p>
             </div>
@@ -100,8 +100,8 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
       <div className="card">
         <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
           <div className="relative w-full sm:w-80">
-            <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
-            <input type="text" placeholder="Search by member, book, or email..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-7" style={{ borderBottom: "1px solid var(--border-strong)" }} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
+            <input type="text" placeholder="Search by member, book, or email..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-9" style={{ borderBottom: "1px solid var(--border-strong)" }} />
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Filter className="w-4 h-4 text-[var(--text-tertiary)] shrink-0" strokeWidth={1.5} />
@@ -130,18 +130,18 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
                 const isActive = rec.status === BorrowStatus.BORROWED || rec.status === BorrowStatus.OVERDUE;
                 return (
                   <tr key={rec.id}>
-                    <td className="text-xs text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>#{rec.id}</td>
+                    <td className="text-xs text-[var(--text-tertiary)] tracking-wide" style={{ fontFamily: "var(--font-body)" }}>#{rec.id}</td>
                     <td>
                       <p className="text-sm font-medium" style={{ fontFamily: "var(--font-body)" }}>{rec.userName}</p>
-                      <p className="text-[10px] text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>{rec.userEmail}</p>
+                      <p className="text-xs text-[var(--text-tertiary)] tracking-wide" style={{ fontFamily: "var(--font-body)" }}>{rec.userEmail}</p>
                     </td>
                     <td>
                       <p className="text-sm font-medium line-clamp-1" style={{ fontFamily: "var(--font-body)" }}>{rec.bookTitle}</p>
-                      <p className="text-[10px] text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>{rec.bookIsbn}</p>
+                      <p className="text-xs text-[var(--text-tertiary)] tracking-wide" style={{ fontFamily: "var(--font-body)" }}>{rec.bookIsbn}</p>
                     </td>
-                    <td className="text-xs tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{rec.issueDate}</td>
-                    <td className={`text-xs font-medium tracking-[0.04em] ${rec.status === BorrowStatus.OVERDUE ? "text-[var(--color-danger)]" : "text-[var(--color-warning)]"}`} style={{ fontFamily: "var(--font-body)" }}>{rec.dueDate}</td>
-                    <td className="text-xs text-[var(--text-tertiary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{rec.returnDate || "—"}</td>
+                    <td className="text-xs " style={{ fontFamily: "var(--font-body)" }}>{rec.issueDate}</td>
+                    <td className={`text-xs font-medium  ${rec.status === BorrowStatus.OVERDUE ? "text-[var(--color-danger)]" : "text-[var(--color-warning)]"}`} style={{ fontFamily: "var(--font-body)" }}>{rec.dueDate}</td>
+                    <td className="text-xs text-[var(--text-tertiary)] " style={{ fontFamily: "var(--font-body)" }}>{rec.returnDate || "—"}</td>
                     <td>
                       <span className="badge" style={{
                         background: rec.status === BorrowStatus.RETURNED ? "rgba(45,106,79,0.08)" : rec.status === BorrowStatus.OVERDUE ? "rgba(192,57,43,0.08)" : "rgba(184,134,11,0.08)",
@@ -156,7 +156,7 @@ export const AdminBorrowManagement: React.FC<AdminBorrowManagementProps> = ({ au
                           <span>{returningId === rec.id ? "Returning..." : "Return"}</span>
                         </button>
                       ) : (
-                        <span className="text-[10px] text-[var(--text-tertiary)] italic tracking-[0.08em] uppercase" style={{ fontFamily: "var(--font-body)" }}>Completed</span>
+                        <span className="text-xs text-[var(--text-tertiary)] italic " style={{ fontFamily: "var(--font-body)" }}>Completed</span>
                       )}
                     </td>
                   </tr>

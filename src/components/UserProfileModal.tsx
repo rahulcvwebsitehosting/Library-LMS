@@ -38,12 +38,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
 
           <div className="p-5 border border-[var(--border)]" style={{ background: "var(--bg-secondary)" }}>
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 flex items-center justify-center bg-[var(--bg-inverse)] text-[var(--text-inverse)] text-lg font-medium tracking-wider" style={{ fontFamily: "var(--font-body)" }}>
+              <div className="w-14 h-14 flex items-center justify-center bg-[var(--bg-inverse)] text-[var(--text-inverse)] text-lg font-medium tracking-wide" style={{ fontFamily: "var(--font-body)" }}>
                 {auth.user.name.charAt(0).toUpperCase()}
               </div>
               <div>
                 <p className="text-sm font-medium text-[var(--text)]" style={{ fontFamily: "var(--font-body)" }}>{auth.user.name}</p>
-                <p className="text-xs text-[var(--text-secondary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>{auth.user.email}</p>
+                <p className="text-xs text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>{auth.user.email}</p>
                 <span className="badge mt-1.5" style={{
                   background: auth.user.role === Role.ADMIN ? "rgba(212,175,55,0.08)" : "rgba(26,26,26,0.06)",
                   color: auth.user.role === Role.ADMIN ? "var(--color-warning)" : "var(--text-secondary)"
@@ -55,11 +55,11 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
           </div>
 
           <div>
-            <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Name</label>
+            <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>Name</label>
             <input type="text" value={name} onChange={e => setName(e.target.value)} className="input-field" />
           </div>
           <div>
-            <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Email</label>
+            <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>Email</label>
             <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="input-field" />
           </div>
 

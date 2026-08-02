@@ -17,24 +17,24 @@ export const Header: React.FC<HeaderProps> = ({ auth, onOpenProfile, onToggleSid
 
         <div className="flex items-center gap-4">
           <button onClick={onToggleSidebar}
-            className="md:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors duration-500">
+            className="md:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors duration-200">
             <Menu className="w-5 h-5" strokeWidth={1.5} />
           </button>
-          <span className="text-[10px] font-medium text-[var(--text-tertiary)] uppercase tracking-[0.25em] hidden sm:inline" style={{ fontFamily: "var(--font-body)" }}>
+          <span className="hidden sm:inline text-sm font-semibold text-[var(--text)]" style={{ fontFamily: "var(--font-body)" }}>
             Library Management
           </span>
         </div>
 
         <div className="flex items-center gap-1">
           <button onClick={onToggleTheme}
-            className="p-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors duration-500"
+            className="p-2.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg-tertiary)] transition-colors duration-200"
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
             {theme === 'light' ? <Moon className="w-4 h-4" strokeWidth={1.5} /> : <Sun className="w-4 h-4" strokeWidth={1.5} />}
           </button>
 
           <button onClick={onOpenProfile}
-            className="flex items-center gap-2.5 px-3 py-1.5 hover:bg-[var(--bg-secondary)] transition-colors duration-500">
-            <div className="w-8 h-8 flex items-center justify-center bg-[var(--bg-inverse)] text-[var(--text-inverse)] text-xs font-medium tracking-wider" style={{ fontFamily: "var(--font-body)" }}>
+            className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors duration-200">
+            <div className="avatar w-8 h-8 text-xs font-semibold" style={{ fontFamily: "var(--font-body)" }}>
               {auth.user?.name.charAt(0).toUpperCase() || "L"}
             </div>
             <span className="hidden sm:inline text-sm font-medium text-[var(--text)]" style={{ fontFamily: "var(--font-body)" }}>

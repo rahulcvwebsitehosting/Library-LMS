@@ -58,8 +58,8 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
           <p className="page-subtitle">Registered administrators and members</p>
         </div>
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
-          <input type="text" placeholder="Search users..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-7" style={{ borderBottom: "1px solid var(--border-strong)" }} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-tertiary)] pointer-events-none" strokeWidth={1.5} />
+          <input type="text" placeholder="Search users..." value={search} onChange={e => setSearch(e.target.value)} className="input-field pl-9" style={{ borderBottom: "1px solid var(--border-strong)" }} />
         </div>
       </div>
 
@@ -76,9 +76,9 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
                 <tr><td colSpan={7} className="text-center text-[var(--text-secondary)] py-12 text-sm" style={{ fontFamily: "var(--font-body)" }}>No users found</td></tr>
               ) : filteredUsers.map(user => (
                 <tr key={user.id}>
-                  <td className="text-xs text-[var(--text-tertiary)] tracking-wider" style={{ fontFamily: "var(--font-body)" }}>#{user.id}</td>
+                  <td className="text-xs text-[var(--text-tertiary)] tracking-wide" style={{ fontFamily: "var(--font-body)" }}>#{user.id}</td>
                   <td className="text-sm font-medium" style={{ fontFamily: "var(--font-body)" }}>{user.name}</td>
-                  <td className="text-xs tracking-wider text-[var(--text-secondary)]" style={{ fontFamily: "var(--font-body)" }}>{user.email}</td>
+                  <td className="text-xs tracking-wide text-[var(--text-secondary)]" style={{ fontFamily: "var(--font-body)" }}>{user.email}</td>
                   <td>
                     <span className="badge" style={{
                       background: user.role === Role.ADMIN ? "rgba(212,175,55,0.08)" : "rgba(26,26,26,0.06)",
@@ -95,7 +95,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
                       {user.isActive ? "Active" : "Deactivated"}
                     </span>
                   </td>
-                  <td className="text-xs text-[var(--text-secondary)] tracking-[0.04em]" style={{ fontFamily: "var(--font-body)" }}>
+                  <td className="text-xs text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                     {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "—"}
                   </td>
                   <td className="text-right">
@@ -131,15 +131,15 @@ export const UserManagement: React.FC<UserManagementProps> = ({ auth, refreshTri
                 <div className="p-4 text-sm text-[var(--color-danger)] border border-[var(--color-danger)]/20" style={{ fontFamily: "var(--font-body)", background: "rgba(192,57,43,0.04)" }}>{errorMsg}</div>
               )}
               <div>
-                <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Name</label>
+                <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>Name</label>
                 <input type="text" value={editName} onChange={e => setEditName(e.target.value)} className="input-field" />
               </div>
               <div>
-                <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Email</label>
+                <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>Email</label>
                 <input type="email" value={editEmail} onChange={e => setEditEmail(e.target.value)} className="input-field" />
               </div>
               <div>
-                <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>Role</label>
+                <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>Role</label>
                 <select value={editRole} onChange={e => setEditRole(e.target.value as Role)} className="select-field">
                   <option value={Role.MEMBER}>MEMBER</option>
                   <option value={Role.ADMIN}>ADMIN</option>

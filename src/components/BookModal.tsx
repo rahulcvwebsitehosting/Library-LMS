@@ -49,7 +49,7 @@ export const BookModal: React.FC<BookModalProps> = ({ isOpen, onClose, bookToEdi
           )}
 
           <div>
-            <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+            <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
               Title
             </label>
             <input type="text" required value={title} onChange={e => setTitle(e.target.value)} placeholder="Enter book title..." className="input-field" />
@@ -57,23 +57,23 @@ export const BookModal: React.FC<BookModalProps> = ({ isOpen, onClose, bookToEdi
 
           <div className="grid grid-cols-2 gap-5">
             <div>
-              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                 Author
               </label>
               <input type="text" required value={author} onChange={e => setAuthor(e.target.value)} placeholder="Author name" className="input-field" />
             </div>
             <div>
-              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                 ISBN
               </label>
               <input type="text" required disabled={!!bookToEdit} value={isbn} onChange={e => setIsbn(e.target.value)} placeholder="978-1449373320" className="input-field" />
-              {bookToEdit && <p className="text-[10px] text-[var(--text-tertiary)] mt-1 tracking-[0.08em] uppercase" style={{ fontFamily: "var(--font-body)" }}>Locked after creation</p>}
+              {bookToEdit && <p className="text-xs text-[var(--text-tertiary)] mt-1 " style={{ fontFamily: "var(--font-body)" }}>Locked after creation</p>}
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-5">
             <div>
-              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                 Genre
               </label>
               <select value={genre} onChange={e => setGenre(e.target.value)} className="select-field">
@@ -81,7 +81,7 @@ export const BookModal: React.FC<BookModalProps> = ({ isOpen, onClose, bookToEdi
               </select>
             </div>
             <div>
-              <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+              <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
                 Year
               </label>
               <input type="number" min={1000} max={new Date().getFullYear()} value={publicationYear} onChange={e => setPublicationYear(e.target.value)} placeholder="2024" className="input-field" />
@@ -89,7 +89,7 @@ export const BookModal: React.FC<BookModalProps> = ({ isOpen, onClose, bookToEdi
           </div>
 
           <div>
-            <label className="block text-[10px] font-medium mb-2 text-[var(--text-secondary)] uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-body)" }}>
+            <label className="block text-xs font-medium mb-2 text-[var(--text-secondary)] " style={{ fontFamily: "var(--font-body)" }}>
               Copies
             </label>
             <input type="number" min={1} max={100} required value={totalCopies} onChange={e => setTotalCopies(parseInt(e.target.value, 10) || 1)} className="input-field" />
